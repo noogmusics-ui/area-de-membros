@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>PhotoColor - Transforme Fotos em Desenho</title>
+    <link rel="stylesheet" href="style-premium.css">
+    <script src="auth-helpers.js"></script>
+    <style>
+        /* CSS preservado da versão anterior */
+        .upload-area {
+            display: block;
+            border: 2px dashed var(--primary);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            background: rgba(108, 92, 231, 0.05);
+            transition: var(--transition);
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .upload-area:hover {
+            background: rgba(108, 92, 231, 0.1);
+            transform: scale(1.01);
+        }
+
+        @media (max-width: 600px) {
+            .upload-area {
+                padding: 20px;
+                min-height: auto;
+            }
+
+            .upload-area>div:first-child {
+                font-size: 2.5rem !important;
+                margin-bottom: 5px !important;
+            }
+
+            .upload-area>div:nth-child(2) {
+                font-size: 1rem !important;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            p {
+                font-size: 0.9rem;
+            }
+        }
+
+        #preview-container {
+            margin-top: 20px;
+            max-width: 100%;
+            width: 300px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            display: none;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #preview-img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            display: block;
+        }
+
+        #canvas-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            margin: 20px 0;
+            min-height: 200px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        #result-img {
+            width: 100%;
+            height: auto;
+            max-height: 60vh;
+            object-fit: contain;
+            display: none;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .photo-container {
+            margin-top: 40px;
+            max-width: 800px;
+            padding-bottom: 60px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 768px) {
+            .photo-container {
+                margin-top: 20px;
+                padding: 0 15px 40px 15px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container navbar-inner">
+            <a href="dashboard.html" class="brand" style="font-size: 1rem;">← Voltar</a>
+            <div style="font-weight: 600; color: var(--text-main);">📷 PhotoColor</div>
+        </div>
+    </nav>
+
+    <div class="container photo-container fade-in">
+
+        <div class="text-center mb-4">
+            <h1>Transforme suas Fotos</h1>
+            <p>Envie uma foto e a IA cria um desenho perfeito para colorir.</p>
+        </div>
+
+        <div class="card mb-4" id="input-card">
+            <h3 class="mb-4">1. Envie sua foto</h3>
+
+            <label for="file-input" class="upload-area">
+                <div style="font-size: 3rem; margin-bottom: 10px;">📤</div>
+                <div style="font-weight: 600; font-size: 1.1rem; color: var(--primary);">Clique para selecionar</div>
+                <div style="color: var(--text-muted); font-size: 0.9rem;">JPG ou PNG (Máx 5MB)</div>
+                <input type="file" id="file-input" accept="image/*" onchange="handleFileSelect(event)"
+                    style="display: none;">
+            </label>
+
+            <div id="preview-container">
+                <img id="preview-img" style="width: 100%; display: block;">
+            </div>
+        </div>
+
+        <div class="card hidden" id="result-area">
+            <h3>Seu Desenho</h3>
+            <p>Pronto para imprimir e colorir!</p>
+
+            <div id="canvas-wrapper">
+                <div id="loader" class="loading-overlay hidden">
+                    <div class="spinner mb-4"></div>
+                    <div id="status" style="font-weight: 600; color: var(--primary);">Processando...</div>
+                </div>
+                <img id="result-img" style="width: 100%; height: auto; object-fit: contain; display: none;">
+            </div>
+
+            <div id="end-controls" class="hidden"
+                style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a id="download-link" class="btn btn-success" download="desenho-photocolor.png">
+                    ⬇️ Baixar Imagem
+                </a>
+                <button class="btn btn-secondary" onclick="reset()">
+                    🔄 Tentar Outra
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // PhotoColor - Lógica Manual de Detecção de Bordas (High Pass)
+        // Garante que não haverá tela branca e os traços serão pretos e grossos
+
+        let currentBase64Image = null;
+
+        function resizeImage(file, maxWidth, maxHeight, callback) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = function () {
+                    const canvas = document.createElement('canvas');
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > maxWidth) {
+                            height *= maxWidth / width;
+                            width = maxWidth;
+                        }
+                    } else {
+                        if (height > maxHeight) {
+                            width *= maxHeight / height;
+                            height = maxHeight;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                    callback(dataUrl);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                document.getElementById("input-card").style.display = "none";
+                document.getElementById("result-area").classList.remove("hidden");
+                document.getElementById("result-area").style.display = "block";
+
+                resizeImage(file, 1200, 1200, function (resizedDataUrl) {
+                    currentBase64Image = resizedDataUrl.split(',')[1];
+                    processImageLocally(currentBase64Image);
+                });
+            }
+        }
+
+        function processImageLocally(base64Str) {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement("canvas");
+                const width = img.width;
+                const height = img.height;
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext("2d");
+
+                // 1. Obter dados da imagem original
+                ctx.drawImage(img, 0, 0);
+                const originalData = ctx.getImageData(0, 0, width, height);
+
+                // 2. Criar versão desfocada (Blur manual via filtro do canvas)
+                const blurCanvas = document.createElement('canvas');
+                blurCanvas.width = width; blurCanvas.height = height;
+                const bCtx = blurCanvas.getContext('2d');
+                // Aumentado desfoque para 8px para deixar linhas mais grossas
+                bCtx.filter = 'grayscale(100%) blur(8px)';
+                bCtx.drawImage(img, 0, 0);
+                const blurData = bCtx.getImageData(0, 0, width, height);
+
+                // 3. Comparação Manual Pixel-a-Pixel (High Pass)
+                const outputData = ctx.createImageData(width, height);
+                const d = outputData.data;
+                const o = originalData.data;
+                const b = blurData.data;
+                const len = d.length;
+
+                for (let i = 0; i < len; i += 4) {
+                    // Converter ambos para escala de cinza
+                    const valOriginal = 0.299 * o[i] + 0.587 * o[i + 1] + 0.114 * o[i + 2];
+                    const valBlur = 0.299 * b[i] + 0.587 * b[i + 1] + 0.114 * b[i + 2];
+
+                    // Calcular diferença absoluta
+                    // Borda = Grande diferença entre pixel nítido e pixel vizinho (borrado)
+                    // Fundo liso = Pequena diferença
+                    const diff = Math.abs(valOriginal - valBlur);
+
+                    // Threshold (Limiar)
+                    // Se a diferença for maior que 6 (muito sensível), é borda -> PRETO
+                    // Senão -> BRANCO
+                    if (diff > 6) {
+                        d[i] = 0;     // R
+                        d[i + 1] = 0;   // G
+                        d[i + 2] = 0;   // B
+                        d[i + 3] = 255; // Alpha
+                    } else {
+                        d[i] = 255;
+                        d[i + 1] = 255;
+                        d[i + 2] = 255;
+                        d[i + 3] = 255;
+                    }
+                }
+
+                // Colocar dados processados
+                ctx.putImageData(outputData, 0, 0);
+
+                // 4. Suavização final (Anti-aliasing)
+                // Remove o serrilhado feio dos pixels pretos
+                const smoothCanvas = document.createElement('canvas');
+                smoothCanvas.width = width; smoothCanvas.height = height;
+                const sCtx = smoothCanvas.getContext('2d');
+                sCtx.putImageData(outputData, 0, 0);
+
+                ctx.filter = 'blur(0.5px)';
+                ctx.drawImage(smoothCanvas, 0, 0);
+                ctx.filter = 'none';
+
+                // Render final
+                const finalDataUrl = canvas.toDataURL("image/png");
+                const resultImg = document.getElementById("result-img");
+                resultImg.src = finalDataUrl;
+                resultImg.style.display = "block";
+                const dLink = document.getElementById("download-link");
+                dLink.href = finalDataUrl;
+                document.getElementById("end-controls").classList.remove("hidden");
+                document.getElementById("end-controls").style.display = "flex";
+                document.getElementById("loader").classList.add("hidden");
+            };
+            img.src = `data:image/jpeg;base64,${base64Str}`;
+        }
+
+        function reset() {
+            document.getElementById("file-input").value = "";
+            document.getElementById("input-card").style.display = "block";
+            document.getElementById("result-area").style.display = "none";
+            document.getElementById("result-img").src = "";
+            currentBase64Image = null;
+        }
+
+        if (!verifySession()) {
+            window.location.href = 'index.html';
+        } else {
+            document.body.style.display = 'block';
+        }
+    </script>
+</body>
+
+</html>

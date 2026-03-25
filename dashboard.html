@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>FONETIX | Dashboard</title>
+    <link rel="icon" href="/favicon.png?v=2" type="image/png">
+    <link rel="apple-touch-icon" href="/favicon.png?v=2">
+    <link rel="stylesheet" href="style-premium.css">
+    <script src="auth-helpers.js"></script>
+</head>
+
+<body style="display: none;">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-inner">
+            <a href="#" class="brand">
+                <img src="https://i.imgur.com/yyjf1bi.png" alt="FONETIX" style="height: 48px;">
+                FONETIX
+            </a>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div class="user-avatar" id="userAvatar">A</div>
+                <a href="change-password.html" class="btn btn-secondary"
+                    style="padding: 8px 16px; font-size: 0.85rem; text-decoration: none;">
+                    🔐 Senha
+                </a>
+                <button onclick="logout()" class="btn btn-secondary" style="padding: 8px 20px; font-size: 0.9rem;">
+                    Sair
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container" style="margin-top: 40px; padding-bottom: 80px;">
+
+        <!-- Hero Section -->
+        <div class="hero-section fade-in">
+            <div class="hero-content">
+                <span class="badge badge-new" style="margin-bottom: 16px;">Próximo Passo</span>
+                <h1 style="margin-bottom: 16px; font-size: 2.4rem;">Trilha de Alfabetização</h1>
+                <p style="font-size: 1.15rem; color: var(--text-muted); margin-bottom: 32px; max-width: 480px;">
+                    Jornada completa de aprendizado em 4 níveis progressivos: da preparação motora até a leitura guiada. Continue sua evolução!
+                </p>
+                <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+                    <a href="trilha-visual.html" class="btn btn-primary" style="padding: 16px 32px; font-size: 1.1rem;">
+                        ▶ Continuar de onde parou
+                    </a>
+                    <a href="guia-pais.html" class="btn btn-secondary">
+                        Ver Guia dos Pais
+                    </a>
+                </div>
+            </div>
+            <div class="hero-graphic">🚀</div>
+        </div>
+
+        <!-- Row 1: Plataformas de Aprendizado -->
+        <div class="netflix-section fade-in stagger-1">
+            <h2 class="netflix-section-title">Nossos Módulos</h2>
+            <div class="netflix-row">
+                
+                <!-- Trilha Visual -->
+                <a href="trilha-visual.html" class="netflix-card">
+                    <div class="netflix-card-icon" style="background: var(--level-1-light); color: var(--level-1);">🎯</div>
+                    <h3 class="netflix-card-title">Trilha de Alfabetização</h3>
+                    <p class="netflix-card-desc">Jornada completa em 4 níveis. O caminho definitivo para a alfabetização.</p>
+                    <div class="netflix-card-footer">
+                        <div class="card-progress-container">
+                            <div class="card-progress-fill" style="width: 25%;"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="status-tag status-progress">Em andamento</span>
+                            <span class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Baixar atividade</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- ColorLab -->
+                <a href="colorlab.html" class="netflix-card">
+                    <div class="netflix-card-icon" style="background: rgba(255,107,107,0.1); color: #FF6B6B;">🎨</div>
+                    <h3 class="netflix-card-title">ColorLab</h3>
+                    <p class="netflix-card-desc">Crie desenhos incríveis para colorir com Inteligência Artificial. Solte a imaginação!</p>
+                    <div class="netflix-card-footer">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
+                            <span class="status-tag status-none">Não iniciado</span>
+                            <span class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Explorar</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- PhotoColor -->
+                <a href="photocolor.html" class="netflix-card">
+                    <div class="netflix-card-icon" style="background: rgba(95,39,205,0.1); color: #5F27CD;">📷</div>
+                    <h3 class="netflix-card-title">PhotoColor</h3>
+                    <p class="netflix-card-desc">Transforme suas fotos reais em desenhos prontos para colorir. Diversão garantida!</p>
+                    <div class="netflix-card-footer">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
+                            <span class="status-tag status-none">Não iniciado</span>
+                            <span class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Explorar</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Guia dos Pais -->
+                <a href="guia-pais.html" class="netflix-card">
+                    <div class="netflix-card-icon" style="background: var(--primary-light); color: var(--primary);">👨‍👩‍👧</div>
+                    <h3 class="netflix-card-title">Guia dos Pais</h3>
+                    <p class="netflix-card-desc">Como ensinar seu filho(a) usando o FONETIX - vídeos e materiais.</p>
+                    <div class="netflix-card-footer">
+                        <div class="card-progress-container">
+                            <div class="card-progress-fill" style="width: 100%;"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="status-tag status-done">Concluído</span>
+                            <span class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.9rem;">Revisar</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Row 2: Jogos e Extras -->
+        <div class="netflix-section fade-in stagger-2">
+            <h2 class="netflix-section-title">Prática Divertida</h2>
+            <div class="netflix-row">
+                
+                <!-- Mini-Games -->
+                <a href="minigames.html" class="netflix-card">
+                    <div class="netflix-card-icon" style="background: rgba(0,210,255,0.1); color: #00D2FF;">🎮</div>
+                    <h3 class="netflix-card-title">Jogos</h3>
+                    <p class="netflix-card-desc">Jogos educativos interativos para reforçar o aprendizado de forma lúdica.</p>
+                    <div class="netflix-card-footer">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
+                            <span class="status-tag status-none">Não iniciado</span>
+                            <span class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Jogar Agora</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Biblioteca -->
+                <a href="biblioteca.html" class="netflix-card">
+                    <div class="netflix-card-icon" style="background: rgba(255,107,107,0.1); color: #FF6B6B;">📚</div>
+                    <h3 class="netflix-card-title">Biblioteca Interativa</h3>
+                    <p class="netflix-card-desc">Histórias e contos com narração e ilustrações para leitura guiada.</p>
+                    <div class="netflix-card-footer">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
+                            <span class="status-tag status-none">Não iniciado</span>
+                            <span class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Ler Histórias</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Conquistas -->
+                <a href="conquistas.html" class="netflix-card">
+                    <div class="netflix-card-icon" style="background: rgba(253,203,110,0.1); color: #FDCB6E;">🏆</div>
+                    <h3 class="netflix-card-title">Conquistas</h3>
+                    <p class="netflix-card-desc">Verifique suas medalhas e certificados de progresso ao longo da jornada.</p>
+                    <div class="netflix-card-footer">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
+                            <span class="status-tag status-none">Não iniciado</span>
+                            <span class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.9rem;">Ver Vitrine</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Access Protection with new session verification
+        if (!verifySession()) {
+            window.location.href = 'index.html';
+        } else {
+            document.body.style.display = 'block';
+
+            // Set user info
+            const sessionData = JSON.parse(localStorage.getItem('auth_session') || '{}');
+            const username = sessionData.username || 'admin';
+            const firstLetter = username.charAt(0).toUpperCase();
+
+            document.getElementById('welcomeUser').innerText = `Olá, ${username}!`;
+            document.getElementById('userAvatar').innerText = firstLetter;
+        }
+
+        function logout() {
+            clearAuthSession();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+
+</html>

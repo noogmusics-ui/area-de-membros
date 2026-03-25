@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Complete a Palavra - Mini-Game</title>
+    <link rel="stylesheet" href="../style-premium.css">
+    <link rel="stylesheet" href="common.css">
+    <script src="../auth-helpers.js"></script>
+</head>
+
+<body style="display: none;">
+    <div class="game-container">
+        <div class="game-header fade-in">
+            <a href="../minigames.html" class="game-back">← Voltar</a>
+            <span class="badge badge-level-2">Nível 2</span>
+            <div class="game-score"><span id="scoreDisplay">0/10</span></div>
+        </div>
+        <div class="game-area fade-in stagger-1" id="gameArea"></div>
+    </div>
+    <script src="game-helpers.js"></script>
+    <script>
+        if (!verifySession()) window.location.href = '../index.html';
+        else document.body.style.display = 'block';
+
+        let currentRound = 0, score = 0, totalRounds = 10;
+
+        // BANCO GIGANTE (40+ palavras!)
+        const allQuestions = [
+            { emoji: '🐱', incomplete: '_ATO', answer: 'G', options: ['G', 'P', 'R', 'B'], word: 'GATO' },
+            { emoji: '⚽', incomplete: 'BO_A', answer: 'L', options: ['L', 'R', 'N', 'M'], word: 'BOLA' },
+            { emoji: '🏠', incomplete: 'CA_A', answer: 'S', options: ['S', 'Z', 'C', 'X'], word: 'CASA' },
+            { emoji: '🌳', incomplete: '_LANTA', answer: 'P', options: ['P', 'B', 'F', 'V'], word: 'PLANTA' },
+            { emoji: '🌞', incomplete: 'S_L', answer: 'O', options: ['O', 'U', 'A', 'E'], word: 'SOL' },
+            { emoji: '🚗', incomplete: 'CA_RO', answer: 'R', options: ['R', 'L', 'N', 'M'], word: 'CARRO' },
+            { emoji: '🍎', incomplete: '_AÇÃ', answer: 'M', options: ['M', 'N', 'P', 'B'], word: 'MAÇÃ' },
+            { emoji: '🐟', incomplete: 'PEI_E', answer: 'X', options: ['X', 'S', 'Z', 'C'], word: 'PEIXE' },
+            { emoji: '🦁', incomplete: 'LE_Ã', answer: 'Ã', options: ['Ã', 'A', 'O', 'Á'], word: 'LEÃO' },
+            { emoji: '🐶', incomplete: '_ACHORRO', answer: 'C', options: ['C', 'K', 'Q', 'S'], word: 'CACHORRO' },
+            { emoji: '🌸', incomplete: 'FLO_', answer: 'R', options: ['R', 'L', 'S', 'Z'], word: 'FLOR' },
+            { emoji: '📚', incomplete: 'LI_RO', answer: 'V', options: ['V', 'B', 'F', 'P'], word: 'LIVRO' },
+            { emoji: '🎈', incomplete: 'BAL_O', answer: 'Ã', options: ['Ã', 'A', 'O', 'U'], word: 'BALÃO' },
+            { emoji: '🍞', incomplete: 'P_O', answer: 'Ã', options: ['Ã', 'A', 'O', 'U'], word: 'PÃO' },
+            { emoji: '🧁', incomplete: 'BO_O', answer: 'L', options: ['L', 'R', 'N', 'M'], word: 'BOLO' },
+            { emoji: '🍌', incomplete: 'BAN_NA', answer: 'A', options: ['A', 'E', 'I', 'O'], word: 'BANANA' },
+            { emoji: '🍊', incomplete: 'LARAN_A', answer: 'J', options: ['J', 'G', 'X', 'Z'], word: 'LARANJA' },
+            { emoji: '🍇', incomplete: '_VA', answer: 'U', options: ['U', 'O', 'A', 'I'], word: 'UVA' },
+            { emoji: '🍅', incomplete: 'TO_ATE', answer: 'M', options: ['M', 'N', 'L', 'R'], word: 'TOMATE' },
+            { emoji: '🥕', incomplete: 'CENOU_A', answer: 'R', options: ['R', 'L', 'N', 'M'], word: 'CENOURA' },
+            { emoji: '🥔', incomplete: 'BA_ATA', answer: 'T', options: ['T', 'D', 'P', 'C'], word: 'BATATA' },
+            { emoji: '🌽', incomplete: 'MI_HO', answer: 'L', options: ['L', 'R', 'N', 'I'], word: 'MILHO' },
+            { emoji: '🍕', incomplete: 'PI_ZA', answer: 'Z', options: ['Z', 'S', 'X', 'C'], word: 'PIZZA' },
+            { emoji: '🍔', incomplete: 'HAMBÚR_UER', answer: 'G', options: ['G', 'Q', 'C', 'K'], word: 'HAMBÚRGUER' },
+            { emoji: '⭐', incomplete: 'ESTRE_A', answer: 'L', options: ['L', 'R', 'I', 'U'], word: 'ESTRELA' },
+            { emoji: '🌙', incomplete: 'L_A', answer: 'U', options: ['U', 'O', 'I', 'A'], word: 'LUA' },
+            { emoji: '🌈', incomplete: 'ARCO-Í_IS', answer: 'R', options: ['R', 'L', 'N', 'M'], word: 'ARCO-ÍRIS' },
+            { emoji: '⚡', incomplete: 'RA_O', answer: 'I', options: ['I', 'E', 'Y', 'U'], word: 'RAIO' },
+            { emoji: '❄️', incomplete: 'NE_E', answer: 'V', options: ['V', 'B', 'F', 'P'], word: 'NEVE' },
+            { emoji: '🔥', incomplete: 'FO_O', answer: 'G', options: ['G', 'C', 'Q', 'K'], word: 'FOGO' },
+            { emoji: '💧', incomplete: 'Á_UA', answer: 'G', options: ['G', 'Q', 'C', 'K'], word: 'ÁGUA' },
+            { emoji: '🌊', incomplete: 'ON_A', answer: 'D', options: ['D', 'T', 'N', 'L'], word: 'ONDA' },
+            { emoji: '🏔️', incomplete: 'MONT_NHA', answer: 'A', options: ['A', 'E', 'I', 'O'], word: 'MONTANHA' },
+            { emoji: '🏖️', incomplete: 'PRA_A', answer: 'I', options: ['I', 'Y', 'E', 'A'], word: 'PRAIA' },
+            { emoji: '🐘', incomplete: 'ELEF_NTE', answer: 'A', options: ['A', 'E', 'I', 'O'], word: 'ELEFANTE' },
+            { emoji: '🦒', incomplete: 'GIR_FA', answer: 'A', options: ['A', 'E', 'I', 'O'], word: 'GIRAFA' },
+            { emoji: '🦓', incomplete: '_EBRA', answer: 'Z', options: ['Z', 'S', 'X', 'C'], word: 'ZEBRA' },
+            { emoji: '🐵', incomplete: 'MAC_CO', answer: 'A', options: ['A', 'E', 'O', 'I'], word: 'MACACO' },
+            { emoji: '🦜', incomplete: 'PAPAG_IO', answer: 'A', options: ['A', 'E', 'I', 'O'], word: 'PAPAGAIO' },
+            { emoji: '🦋', incomplete: 'BORBOL_TA', answer: 'E', options: ['E', 'A', 'I', 'O'], word: 'BORBOLETA' }
+        ];
+
+        let selectedQuestions = [];
+
+        function init() {
+            document.getElementById('gameArea').innerHTML = `
+                <div class="game-intro">
+                    <div class="intro-icon">✍️</div>
+                    <h2 class="intro-title">Complete a Palavra</h2>
+                    <p class="intro-description">Veja a imagem e escolha a letra que falta!</p>
+                    <button class="btn btn-primary" onclick="startGame()" style="padding: 16px 48px; font-size: 1.2rem;">Começar 🚀</button>
+                </div>
+            `;
+        }
+
+        function startGame() {
+            currentRound = 0;
+            score = 0;
+
+            // Selecionar 10 ALEATÓRIAS
+            const shuffled = [...allQuestions].sort(() => Math.random() - 0.5);
+            selectedQuestions = shuffled.slice(0, totalRounds);
+
+            nextRound();
+        }
+
+        function nextRound() {
+            if (currentRound >= totalRounds) { showResults(); return; }
+            const q = selectedQuestions[currentRound];
+            document.getElementById('scoreDisplay').textContent = `${currentRound + 1}/${totalRounds}`;
+
+            document.getElementById('gameArea').innerHTML = `
+                <div class="game-question">Complete a palavra:</div>
+                <div style="font-size: 6rem; margin-bottom: 20px;">${q.emoji}</div>
+                <div style="font-size: 2.5rem; font-weight: 800; color: var(--level-2); margin-bottom: 20px;">${q.incomplete}</div>
+                <div id="audioContainer"></div>
+                <div class="game-options">
+                    ${q.options.map(l => `<div class="game-option" onclick="check('${l}')">${l}</div>`).join('')}
+                </div>
+            `;
+
+            // Botão de áudio
+            const audioBtn = createAudioButton(q.word);
+            document.getElementById('audioContainer').appendChild(audioBtn);
+
+            // Falar palavra completa
+            setTimeout(() => speak(q.word), 500);
+
+            currentRound++;
+        }
+
+        function check(sel) {
+            const q = selectedQuestions[currentRound - 1];
+            const opts = document.querySelectorAll('.game-option');
+            opts.forEach(o => o.classList.add('disabled'));
+            const clicked = Array.from(opts).find(o => o.textContent.trim() === sel);
+
+            if (sel === q.answer) {
+                score++;
+                clicked.classList.add('correct');
+                celebrateSuccess(false);
+                setTimeout(nextRound, 1200);
+            } else {
+                clicked.classList.add('wrong');
+                speak('Tente outra!');
+                setTimeout(() => Array.from(opts).find(o => o.textContent.trim() === q.answer).classList.add('correct'), 300);
+                setTimeout(nextRound, 2500);
+            }
+        }
+
+        function showResults() {
+            const pct = (score / totalRounds) * 100;
+            let stars = '⭐'; if (pct >= 70) stars = '⭐⭐'; if (pct >= 90) stars = '⭐⭐⭐';
+
+            celebrateSuccess(true);
+
+            document.getElementById('gameArea').innerHTML = `
+                <div class="game-results">
+                    <div class="results-icon">🎉</div>
+                    <h2 class="results-title">Parabéns!</h2>
+                    <p class="results-score">Você acertou ${score} de ${totalRounds}!</p>
+                    <div class="results-stars">${stars}</div>
+                    <div class="results-actions">
+                        <button class="btn btn-primary" onclick="startGame()">🔄 Jogar Novamente</button>
+                        <a href="../minigames.html" class="btn btn-secondary">← Voltar</a>
+                    </div>
+                </div>
+            `;
+            try {
+                const p = JSON.parse(localStorage.getItem('minigames-progress') || '{}');
+                p['nivel2-completar'] = { score, completed: true };
+                localStorage.setItem('minigames-progress', JSON.stringify(p));
+            } catch (e) { }
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

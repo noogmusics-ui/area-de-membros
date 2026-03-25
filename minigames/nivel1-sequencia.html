@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Ordem das Vogais - Mini-Game</title>
+    <link rel="stylesheet" href="../style-premium.css">
+    <link rel="stylesheet" href="common.css">
+    <script src="../auth-helpers.js"></script>
+</head>
+
+<body style="display: none;">
+    <div class="game-container">
+        <div class="game-header fade-in">
+            <a href="../minigames.html" class="game-back">← Voltar</a>
+            <span class="badge badge-level-1">Nível 1</span>
+        </div>
+        <div class="game-area fade-in stagger-1" id="gameArea">
+            <div class="game-intro">
+                <div class="intro-icon">📝</div>
+                <h2 class="intro-title">Ordem das Vogais</h2>
+                <p class="intro-description">Clique nas vogais na ordem correta: A → E → I → O → U</p>
+                <button class="btn btn-primary" onclick="startGame()"
+                    style="padding: 16px 48px; font-size: 1.2rem;">Começar 🚀</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        if (!verifySession()) window.location.href = '../index.html';
+        else document.body.style.display = 'block';
+
+        const correct = ['A', 'E', 'I', 'O', 'U'];
+        let selected = [];
+
+        function startGame() {
+            selected = [];
+            const shuffled = [...correct].sort(() => Math.random() - 0.5);
+            document.getElementById('gameArea').innerHTML = `
+                <div class="game-question">Clique na ordem correta:</div>
+                <div style="font-size: 1.5rem; font-weight: 600; color: var(--success); margin-bottom: 40px;" id="sequence">A → E → I → O → U</div>
+                <div class="game-options">
+                    ${shuffled.map(v => `<div class="game-option" onclick="select('${v}')" id="opt-${v}">${v}</div>`).join('')}
+                </div>
+            `;
+        }
+
+        function select(v) {
+            if (selected.includes(v)) return;
+            selected.push(v);
+            document.getElementById(`opt-${v}`).classList.add('correct');
+            if (selected.length === 5) {
+                setTimeout(() => {
+                    if (JSON.stringify(selected) === JSON.stringify(correct)) {
+                        showSuccess();
+                    } else {
+                        showRetry();
+                    }
+                }, 500);
+            }
+        }
+
+        function showSuccess() {
+            document.getElementById('gameArea').innerHTML = `
+                <div class="game-results">
+                    <div class="results-icon">🎉</div>
+                    <h2 class="results-title">Perfeito!</h2>
+                    <p class="results-score">Você acertou a ordem das vogais!</p>
+                    <div class="results-stars">⭐⭐⭐</div>
+                    <div class="results-actions">
+                        <button class="btn btn-primary" onclick="startGame()">🔄 Jogar Novamente</button>
+                        <a href="../minigames.html" class="btn btn-secondary">← Voltar</a>
+                    </div>
+                </div>
+            `;
+            try {
+                const p = JSON.parse(localStorage.getItem('minigames-progress') || '{}');
+                p['nivel1-sequencia'] = { completed: true };
+                localStorage.setItem('minigames-progress', JSON.stringify(p));
+            } catch (e) { }
+        }
+
+        function showRetry() {
+            document.getElementById('gameArea').innerHTML = `
+                <div class="game-results">
+                    <div class="results-icon">😅</div>
+                    <h2 class="results-title">Ops!</h2>
+                    <p class="results-score">A ordem correta é: A → E → I → O → U</p>
+                    <div class="results-actions">
+                        <button class="btn btn-primary" onclick="startGame()">🔄 Tentar Novamente</button>
+                        <a href="../minigames.html" class="btn btn-secondary">← Voltar</a>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>A Bola na Escola - Biblioteca</title>
+    <link rel="stylesheet" href="../style-premium.css">
+    <link rel="stylesheet" href="../minigames/common.css">
+    <script src="../auth-helpers.js"></script>
+</head>
+
+<body style="display: none;">
+    <div class="game-container" style="max-width: 900px;">
+        <div class="game-header fade-in">
+            <a href="../biblioteca.html" class="game-back">← Voltar à Biblioteca</a>
+            <span class="badge badge-level-3">Alfabeto</span>
+        </div>
+        <div class="game-area fade-in stagger-1" style="padding: 48px; text-align: left;">
+            <div style="text-align: center; margin-bottom: 32px;">
+                <div style="font-size: 6rem; margin-bottom: 16px;">⚽🏫</div>
+                <h1 style="margin-bottom: 8px;">A Bola na Escola</h1>
+                <button class="audio-btn" id="playBtn" onclick="narrarHistoria()">🔊</button>
+                <p style="color: var(--text-muted);">Clique no botão para ouvir a história!</p>
+            </div>
+
+            <div style="font-size: 1.3rem; line-height: 2; color: var(--text-main); max-width: 700px; margin: 0 auto;">
+                <p>Era uma vez uma <strong>BOLA</strong> colorida</p>
+                <p>que foi parar na escola querida.</p>
+                <p style="margin-top: 24px;">Lá conheceu a letra <strong>A</strong>,</p>
+                <p>depois a <strong>B</strong> e então a <strong>C</strong>!</p>
+                <p style="margin-top: 24px;">O <strong>D</strong> e o <strong>E</strong> vieram rápido,</p>
+                <p>junto com <strong>F</strong>, <strong>G</strong> bem simpático!</p>
+                <p style="margin-top: 24px;">Cantaram juntos uma linda canção,</p>
+                <p>do <strong>H</strong> ao <strong>Z</strong> na maior animação!</p>
+                <p style="margin-top: 24px;">A bolaaprendeu todas com alegria,</p>
+                <p>e brincou com as letras todo o dia!</p>
+                <p style="margin-top: 24px; font-size: 1.5rem; text-align: center; color: var(--success);">
+                    <strong>FIM! 🎉</strong>
+                </p>
+            </div>
+
+            <div style="margin-top: 48px; text-align: center;">
+                <a href="historia-lua-aventura.html" class="btn btn-outline">← História Anterior</a>
+                <a href="historia-floresta-sons.html" class="btn btn-primary">Próxima História →</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../minigames/game-helpers.js"></script>
+    <script>
+        if (!verifySession()) window.location.href = '../index.html';
+        else document.body.style.display = 'block';
+
+        function narrarHistoria() {
+            const btn = document.getElementById('playBtn');
+            btn.classList.add('speaking');
+
+            const texto = `Era uma vez uma bola colorida que foi parar na escola querida. 
+            Lá conheceu a letra A, depois a B e então a C! 
+            O D e o E vieram rápido, junto com F, G bem simpático! 
+            Cantaram juntos uma linda canção, do H ao Z na maior animação! 
+            A bola aprendeu todas com alegria, e brincou com as letras todo o dia! 
+            Fim!`;
+
+            const utter = speak(texto);
+            if (utter) {
+                utter.onend = () => btn.classList.remove('speaking');
+            } else {
+                setTimeout(() => btn.classList.remove('speaking'), 2000);
+            }
+        }
+    </script>
+</body>
+
+</html>

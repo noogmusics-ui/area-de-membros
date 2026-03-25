@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>O Gato e o Pato - Biblioteca</title>
+    <link rel="stylesheet" href="../style-premium.css">
+    <link rel="stylesheet" href="../minigames/common.css">
+    <script src="../auth-helpers.js"></script>
+</head>
+
+<body style="display: none;">
+    <div class="game-container" style="max-width: 900px;">
+        <div class="game-header fade-in">
+            <a href="../biblioteca.html" class="game-back">← Voltar à Biblioteca</a>
+            <span class="badge badge-level-1">Rimas</span>
+        </div>
+        <div class="game-area fade-in stagger-1" style="padding: 48px; text-align: left;">
+            <div style="text-align: center; margin-bottom: 32px;">
+                <div style="font-size: 6rem; margin-bottom: 16px;">🐱🦆</div>
+                <h1 style="margin-bottom: 8px;">O Gato e o Pato</h1>
+                <button class="audio-btn" id="playBtn" onclick="narrarHistoria()">🔊</button>
+                <p style="color: var(--text-muted);">Clique no botão para ouvir a história!</p>
+            </div>
+
+            <div style="font-size: 1.3rem; line-height: 2; color: var(--text-main); max-width: 700px; margin: 0 auto;">
+                <p>Era uma vez um <strong>GATO</strong> chamado Tico,</p>
+                <p>que era muito amigo de um <strong>PATO</strong> chamado Chico.</p>
+                <p style="margin-top: 24px;">Tico adorava comer <strong>BOLO</strong>,</p>
+                <p>e Chico gostava de brincar de <strong>POLO</strong>.</p>
+                <p style="margin-top: 24px;">Um dia encontraram uma <strong>BOLA</strong>,</p>
+                <p>e juntos fizeram muita <strong>COLA</strong>!</p>
+                <p style="margin-top: 24px;">Brincaram até o <strong>SOL</strong> se pôr,</p>
+                <p>e marcaram um <strong>GOL</strong> com muito amor!</p>
+                <p style="margin-top: 24px; font-size: 1.5rem; text-align: center; color: var(--success);">
+                    <strong>FIM! 🎉</strong>
+                </p>
+            </div>
+
+            <div style="margin-top: 48px; text-align: center;">
+                <a href="../biblioteca.html" class="btn btn-secondary">← Voltar</a>
+                <a href="historia-lua-aventura.html" class="btn btn-primary">Próxima História →</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../minigames/game-helpers.js"></script>
+    <script>
+        if (!verifySession()) window.location.href = '../index.html';
+        else document.body.style.display = 'block';
+
+        function narrarHistoria() {
+            const btn = document.getElementById('playBtn');
+            btn.classList.add('speaking');
+
+            const texto = `Era uma vez um gato chamado Tico, que era muito amigo de um pato chamado Chico. 
+            Tico adorava comer bolo, e Chico gostava de brincar de polo. 
+            Um dia encontraram uma bola, e juntos fizeram muita cola! 
+            Brincaram até o sol se pôr, e marcaram um gol com muito amor! 
+            Fim!`;
+
+            const utter = speak(texto);
+            if (utter) {
+                utter.onend = () => btn.classList.remove('speaking');
+            } else {
+                setTimeout(() => btn.classList.remove('speaking'), 2000);
+            }
+        }
+    </script>
+</body>
+
+</html>

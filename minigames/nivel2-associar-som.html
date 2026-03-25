@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Associar Som - Mini-Game</title>
+    <link rel="stylesheet" href="../style-premium.css">
+    <link rel="stylesheet" href="common.css">
+    <script src="../auth-helpers.js"></script>
+</head>
+
+<body style="display: none;">
+    <div class="game-container">
+        <div class="game-header fade-in">
+            <a href="../minigames.html" class="game-back">← Voltar</a>
+            <span class="badge badge-level-2">Nível 2</span>
+            <div class="game-score"><span id="scoreDisplay">0/10</span></div>
+        </div>
+        <div class="game-area fade-in stagger-1" id="gameArea"></div>
+    </div>
+    <script src="game-helpers.js"></script>
+    <script>
+        if (!verifySession()) window.location.href = '../index.html';
+        else document.body.style.display = 'block';
+
+        let currentRound = 0, score = 0, totalRounds = 10;
+
+        // BANCO GIGANTE DE LETRAS E SONS
+        const allQuestions = [
+            { letter: 'A', sound: 'á', options: ['á', 'ê', 'ó', 'í'] },
+            { letter: 'E', sound: 'ê', options: ['ê', 'á', 'ó', 'ú'] },
+            { letter: 'I', sound: 'í', options: ['í', 'ê', 'á', 'ó'] },
+            { letter: 'O', sound: 'ó', options: ['ó', 'á', 'ê', 'ú'] },
+            { letter: 'U', sound: 'ú', options: ['ú', 'í', 'ó', 'á'] },
+            { letter: 'B', sound: 'bê', options: ['bê', 'pê', 'dê', 'tê'] },
+            { letter: 'C', sound: 'cê', options: ['cê', 'quê', 'guê', 'zê'] },
+            { letter: 'D', sound: 'dê', options: ['dê', 'tê', 'bê', 'pê'] },
+            { letter: 'F', sound: 'éfe', options: ['éfe', 'vê', 'pê', 'bê'] },
+            { letter: 'G', sound: 'guê', options: ['guê', 'cê', 'quê', 'jota'] },
+            { letter: 'H', sound: 'agá', options: ['agá', 'cá', 'erre', 'esse'] },
+            { letter: 'J', sound: 'jota', options: ['jota', 'guê', 'cê', 'zê'] },
+            { letter: 'K', sound: 'cá', options: ['cá', 'quê', 'cê', 'guê'] },
+            { letter: 'L', sound: 'éle', options: ['éle', 'erre', 'ême', 'êne'] },
+            { letter: 'M', sound: 'ême', options: ['ême', 'êne', 'éle', 'erre'] },
+            { letter: 'N', sound: 'êne', options: ['êne', 'ême', 'éle', 'erre'] },
+            { letter: 'P', sound: 'pê', options: ['pê', 'bê', 'tê', 'dê'] },
+            { letter: 'Q', sound: 'quê', options: ['quê', 'cá', 'cê', 'guê'] },
+            { letter: 'R', sound: 'erre', options: ['erre', 'éle', 'ême', 'êne'] },
+            { letter: 'S', sound: 'esse', options: ['esse', 'zê', 'cê', 'xis'] },
+            { letter: 'T', sound: 'tê', options: ['tê', 'dê', 'pê', 'bê'] },
+            { letter: 'V', sound: 'vê', options: ['vê', 'éfe', 'bê', 'pê'] },
+            { letter: 'W', sound: 'dáblio', options: ['dáblio', 'vê', 'ípsilon', 'zê'] },
+            { letter: 'X', sound: 'xis', options: ['xis', 'zê', 'esse', 'cê'] },
+            { letter: 'Y', sound: 'ípsilon', options: ['ípsilon', 'í', 'vê', 'dáblio'] },
+            { letter: 'Z', sound: 'zê', options: ['zê', 'esse', 'xis', 'cê'] }
+        ];
+
+        let selectedQuestions = [];
+
+        function init() {
+            document.getElementById('gameArea').innerHTML = `
+                <div class="game-intro">
+                    <div class="intro-icon">🔗</div>
+                    <h2 class="intro-title">Associar Som</h2>
+                    <p class="intro-description">Veja a letra e clique no som correspondente!</p>
+                    <button class="btn btn-primary" onclick="startGame()" style="padding: 16px 48px; font-size: 1.2rem;">Começar 🚀</button>
+                </div>
+            `;
+        }
+
+        function startGame() {
+            currentRound = 0;
+            score = 0;
+
+            // Selecionar 10 ALEATÓRIAS
+            const shuffled = [...allQuestions].sort(() => Math.random() - 0.5);
+            selectedQuestions = shuffled.slice(0, totalRounds);
+
+            nextRound();
+        }
+
+        function nextRound() {
+            if (currentRound >= totalRounds) { showResults(); return; }
+            const q = selectedQuestions[currentRound];
+            document.getElementById('scoreDisplay').textContent = `${currentRound + 1}/${totalRounds}`;
+
+            document.getElementById('gameArea').innerHTML = `
+                <div class="game-question">Qual é o som desta letra?</div>
+                <div style="font-size: 7rem; font-weight: 800; color: var(--level-2); margin-bottom: 20px;">${q.letter}</div>
+                <div id="audioContainer"></div>
+                <div class="game-options">
+                    ${q.options.map(s => `<div class="game-option" onclick="check('${s}')" style="font-size: 1.8rem;">${s}</div>`).join('')}
+                </div>
+            `;
+
+            // Botão de áudio
+            const audioBtn = createAudioButton(q.sound);
+            document.getElementById('audioContainer').appendChild(audioBtn);
+
+            // Falar automaticamente o som correto
+            setTimeout(() => speak(q.sound), 500);
+
+            currentRound++;
+        }
+
+        function check(sel) {
+            const q = selectedQuestions[currentRound - 1];
+            const opts = document.querySelectorAll('.game-option');
+            opts.forEach(o => o.classList.add('disabled'));
+            const clicked = Array.from(opts).find(o => o.textContent.trim() === sel);
+
+            if (sel === q.sound) {
+                score++;
+                clicked.classList.add('correct');
+                celebrateSuccess(false);
+                setTimeout(nextRound, 1200);
+            } else {
+                clicked.classList.add('wrong');
+                speak('Ops!');
+                setTimeout(() => {
+                    Array.from(opts).find(o => o.textContent.trim() === q.sound).classList.add('correct');
+                    speak(q.sound);
+                }, 300);
+                setTimeout(nextRound, 2500);
+            }
+        }
+
+        function showResults() {
+            const pct = (score / totalRounds) * 100;
+            let stars = '⭐'; if (pct >= 70) stars = '⭐⭐'; if (pct >= 90) stars = '⭐⭐⭐';
+
+            celebrateSuccess(true);
+
+            document.getElementById('gameArea').innerHTML = `
+                <div class="game-results">
+                    <div class="results-icon">🎉</div>
+                    <h2 class="results-title">Parabéns!</h2>
+                    <p class="results-score">Você acertou ${score} de ${totalRounds}!</p>
+                    <div class="results-stars">${stars}</div>
+                    <div class="results-actions">
+                        <button class="btn btn-primary" onclick="startGame()">🔄 Jogar Novamente</button>
+                        <a href="../minigames.html" class="btn btn-secondary">← Voltar</a>
+                    </div>
+                </div>
+            `;
+            try {
+                const p = JSON.parse(localStorage.getItem('minigames-progress') || '{}');
+                p['nivel2-associar-som'] = { score, completed: true };
+                localStorage.setItem('minigames-progress', JSON.stringify(p));
+            } catch (e) { }
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

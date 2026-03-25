@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>FONETIX | Login</title>
+    <link rel="icon" href="/favicon.png?v=2" type="image/png">
+    <link rel="apple-touch-icon" href="/favicon.png?v=2">
+    <link rel="stylesheet" href="style-premium.css">
+    <script src="auth-helpers.js"></script>
+</head>
+
+<body>
+    <div class="container-center">
+        <!-- Login Card with Glass Effect and Fade Animation -->
+        <div class="card card-glass fade-in" style="width: 100%; max-width: 420px;">
+            <div class="text-center mb-4"
+                style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+                <img src="https://i.imgur.com/yyjf1bi.png" alt="FONETIX" style="height: 60px; width: auto;">
+                <h1 style="font-size: clamp(1.8rem, 5vw, 2.2rem); font-weight: 700; color: var(--primary); margin: 0;">
+                    FONETIX</h1>
+                <p style="margin-top: 0.75rem;">Acesse sua área de atividades criativas.</p>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label for="username" class="input-label">Usuário</label>
+                    <input type="text" id="username" class="input-field" placeholder="Digite seu usuário" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password" class="input-label">Senha</label>
+                    <input type="password" id="password" class="input-field" placeholder="Digite sua senha" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Entrar</button>
+            </form>
+
+            <div id="error-msg" class="text-center"
+                style="color: var(--error); margin-top: 15px; font-size: 0.9rem; display: none;">
+                Usuário ou senha incorretos.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if already logged in (auto-login)
+        if (verifySession()) {
+            window.location.href = 'dashboard.html';
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('error-msg');
+            const btn = document.querySelector('button[type="submit"]');
+
+            // Disable button during processing
+            btn.disabled = true;
+            btn.innerHTML = 'Verificando...';
+            btn.style.opacity = '0.7';
+
+            try {
+                // Verify credentials (includes rate limiting, input normalization, and hashing)
+                const result = await verifyCredentials(username, password);
+
+                if (result.success) {
+                    // Success
+                    errorMsg.style.display = 'none';
+                    btn.innerHTML = 'Entrando...';
+
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 600);
+                } else {
+                    // Error
+                    errorMsg.innerText = result.message;
+                    errorMsg.style.display = 'block';
+                    document.getElementById('password').value = '';
+
+                    // Reset button
+                    btn.disabled = false;
+                    btn.innerHTML = 'Entrar';
+                    btn.style.opacity = '1';
+
+                    // Shake animation
+                    const card = document.querySelector('.card');
+                    card.style.animation = 'shake 0.4s ease';
+                    setTimeout(() => card.style.animation = '', 400);
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                errorMsg.innerText = 'Erro ao fazer login. Tente novamente.';
+                errorMsg.style.display = 'block';
+
+                // Reset button
+                btn.disabled = false;
+                btn.innerHTML = 'Entrar';
+                btn.style.opacity = '1';
+            }
+        }
+    </script>
+
+    <style>
+        /* Small shake animation for error */
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+    </style>
+</body>
+
+</html>

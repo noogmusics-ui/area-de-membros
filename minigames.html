@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>FONETIX | Jogos</title>
+    <link rel="icon" href="/favicon.png?v=2" type="image/png">
+    <link rel="apple-touch-icon" href="/favicon.png?v=2">
+    <link rel="stylesheet" href="style-premium.css">
+    <link rel="stylesheet" href="mobile-enhance.css">
+    <script src="auth-helpers.js"></script>
+</head>
+
+<body style="display: none;">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-inner">
+            <a href="dashboard.html" class="brand">← Voltar ao Dashboard</a>
+            <div class="user-avatar" id="userAvatar">A</div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container" style="margin-top: 40px; padding-bottom: 80px;">
+
+        <!-- Page Header -->
+        <header class="text-center mb-4 fade-in">
+            <h1 style="margin-bottom: 12px;">🎮 Jogos Educacionais</h1>
+            <p style="max-width: 700px; margin: 0 auto; font-size: 1.1rem; color: var(--text-muted);">
+                Jogos divertidos para reforçar o aprendizado de alfabetização!<br>
+                Escolha um nível e comece a jogar.
+            </p>
+        </header>
+
+        <!-- Levels Grid -->
+        <div class="grid grid-2">
+
+            <!-- NÍVEL 1 -->
+            <div class="card fade-in stagger-1" style="border: 3px solid var(--level-1);">
+                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                    <div class="icon-circle" style="background: var(--level-1); color: white; margin: 0;">
+                        🎯
+                    </div>
+                    <div>
+                        <span class="badge badge-level-1" style="margin-bottom: 8px;">Nível 1</span>
+                        <h3 style="margin: 0;">Sons Iniciais</h3>
+                    </div>
+                </div>
+                <p style="color: var(--text-muted); margin-bottom: 24px;">
+                    Reconheça sons individuais e associe a letras através de jogos interativos.
+                </p>
+
+                <!-- Mini-games List -->
+                <div style="display: grid; gap: 12px; margin-bottom: 20px;">
+                    <a href="minigames/nivel1-som-letra.html" class="activity-card"
+                        style="padding: 16px; border-color: var(--level-1);">
+                        <div class="activity-icon"
+                            style="background: var(--level-1); width: 48px; height: 48px; font-size: 1.5rem;">
+                            🔤
+                        </div>
+                        <div class="activity-info">
+                            <div class="activity-title" style="font-size: 0.95rem;">Clique na Letra</div>
+                            <div class="activity-desc" style="font-size: 0.85rem;">Encontre a letra do som</div>
+                        </div>
+                        <span class="activity-action"
+                            style="background: var(--level-1-light); color: var(--level-1);">Jogar</span>
+                    </a>
+
+                    <a href="minigames/nivel1-som-imagem.html" class="activity-card"
+                        style="padding: 16px; border-color: var(--level-1);">
+                        <div class="activity-icon"
+                            style="background: var(--level-1); width: 48px; height: 48px; font-size: 1.5rem;">
+                            🖼️
+                        </div>
+                        <div class="activity-info">
+                            <div class="activity-title" style="font-size: 0.95rem;">Som da Imagem</div>
+                            <div class="activity-desc" style="font-size: 0.85rem;">Letra do som inicial</div>
+                        </div>
+                        <span class="activity-action"
+                            style="background: var(--level-1-light); color: var(--level-1);">Jogar</span>
+                    </a>
+
+                    <a href="minigames/nivel1-sequencia.html" class="activity-card"
+                        style="padding: 16px; border-color: var(--level-1);">
+                        <div class="activity-icon"
+                            style="background: var(--level-1); width: 48px; height: 48px; font-size: 1.5rem;">
+                            📝
+                        </div>
+                        <div class="activity-info">
+                            <div class="activity-title" style="font-size: 0.95rem;">Ordem das Vogais</div>
+                            <div class="activity-desc" style="font-size: 0.85rem;">A-E-I-O-U</div>
+                        </div>
+                        <span class="activity-action"
+                            style="background: var(--level-1-light); color: var(--level-1);">Jogar</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- NÍVEL 2 -->
+            <div class="card fade-in stagger-2" style="border: 3px solid var(--level-2);">
+                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                    <div class="icon-circle" style="background: var(--level-2); color: white; margin: 0;">
+                        🔠
+                    </div>
+                    <div>
+                        <span class="badge badge-level-2" style="margin-bottom: 8px;">Nível 2</span>
+                        <h3 style="margin: 0;">Associação Letra + Som</h3>
+                    </div>
+                </div>
+                <p style="color: var(--text-muted); margin-bottom: 24px;">
+                    Conecte letras com seus sons correspondentes de forma divertida.
+                </p>
+
+                <!-- Mini-games List -->
+                <div style="display: grid; gap: 12px; margin-bottom: 20px;">
+                    <a href="minigames/nivel2-associar-som.html" class="activity-card"
+                        style="padding: 16px; border-color: var(--level-2);">
+                        <div class="activity-icon"
+                            style="background: var(--level-2); width: 48px; height: 48px; font-size: 1.5rem;">
+                            🔗
+                        </div>
+                        <div class="activity-info">
+                            <div class="activity-title" style="font-size: 0.95rem;">Associar Som</div>
+                            <div class="activity-desc" style="font-size: 0.85rem;">Letra + som correto</div>
+                        </div>
+                        <span class="activity-action"
+                            style="background: var(--level-2-light); color: var(--level-2);">Jogar</span>
+                    </a>
+
+                    <a href="minigames/nivel2-jogo-memoria.html" class="activity-card"
+                        style="padding: 16px; border-color: var(--level-2);">
+                        <div class="activity-icon"
+                            style="background: var(--level-2); width: 48px; height: 48px; font-size: 1.5rem;">
+                            🧠
+                        </div>
+                        <div class="activity-info">
+                            <div class="activity-title" style="font-size: 0.95rem;">Memória Fonética</div>
+                            <div class="activity-desc" style="font-size: 0.85rem;">Encontre os pares</div>
+                        </div>
+                        <span class="activity-action"
+                            style="background: var(--level-2-light); color: var(--level-2);">Jogar</span>
+                    </a>
+
+                    <a href="minigames/nivel2-completar.html" class="activity-card"
+                        style="padding: 16px; border-color: var(--level-2);">
+                        <div class="activity-icon"
+                            style="background: var(--level-2); width: 48px; height: 48px; font-size: 1.5rem;">
+                            ✍️
+                        </div>
+                        <div class="activity-info">
+                            <div class="activity-title" style="font-size: 0.95rem;">Complete a Palavra</div>
+                            <div class="activity-desc" style="font-size: 0.85rem;">Escolha a letra que falta</div>
+                        </div>
+                        <span class="activity-action"
+                            style="background: var(--level-2-light); color: var(--level-2);">Jogar</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- NÍVEL 3 -->
+            <div class="card fade-in stagger-3" style="border: 3px solid var(--level-3);">
+                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                    <div class="icon-circle" style="background: var(--level-3); color: white; margin: 0;">
+                        🧩
+                    </div>
+                    <div>
+                        <span class="badge badge-level-3" style="margin-bottom: 8px;">Nível 3</span>
+                        <h3 style="margin: 0;">Combinação de Fonemas</h3>
+                    </div>
+                </div>
+                <p style="color: var(--text-muted); margin-bottom: 24px;">
+                    Forme sílabas e palavras combinando sons de forma criativa.
+                </p>
+
+                <!-- Mini-games List -->
+                <div style="display: grid; gap: 12px; margin-bottom: 20px;">
+                    <a href="minigames/nivel3-silabas.html" class="activity-card"
+                        style="padding: 16px; border-color: var(--level-3);">
+                        <div class="activity-icon"
+                            style="background: var(--level-3); width: 48px; height: 48px; font-size: 1.5rem;">
+                            🔤
+                        </div>
+                        <div class="activity-info">
+                            <div class="activity-title" style="font-size: 0.95rem;">Monte a Sílaba</div>
+                            <div class="activity-desc" style="font-size: 0.85rem;">Consoante + vogal</div>
+                        </div>
+                        <span class="activity-action"
+                            style="background: var(--level-3-light); color: var(--level-3);">Jogar</span>
+                    </a>
+
+                    <a href="minigames/nivel3-formar-palavra.html" class="activity-card"
+                        style="padding: 16px; border-color: var(--level-3);">
+                        <div class="activity-icon"
+                            style="background: var(--level-3); width: 48px; height: 48px; font-size: 1.5rem;">
+                            🏠
+                        </div>
+                        <div class="activity-info">
+                            <div class="activity-title" style="font-size: 0.95rem;">Forme a Palavra</div>
+                            <div class="activity-desc" style="font-size: 0.85rem;">Ordene as sílabas</div>
+                        </div>
+                        <span class="activity-action"
+                            style="background: var(--level-3-light); color: var(--level-3);">Jogar</span>
+                    </a>
+
+                    <a href="minigames/nivel3-rimas.html" class="activity-card"
+                        style="padding: 16px; border-color: var(--level-3);">
+                        <div class="activity-icon"
+                            style="background: var(--level-3); width: 48px; height: 48px; font-size: 1.5rem;">
+                            🎵
+                        </div>
+                        <div class="activity-info">
+                            <div class="activity-title" style="font-size: 0.95rem;">Encontre a Rima</div>
+                            <div class="activity-desc" style="font-size: 0.85rem;">Palavras que rimam</div>
+                        </div>
+                        <span class="activity-action"
+                            style="background: var(--level-3-light); color: var(--level-3);">Jogar</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Tips Section -->
+        <div class="fade-in stagger-4" style="margin-top: 56px;">
+            <div class="card"
+                style="background: linear-gradient(135deg, #00d2ff15, #3a47d515); border: 2px solid var(--info);">
+                <h3 style="margin-bottom: 16px;">🎮 Dicas para Jogar</h3>
+                <div style="display: grid; gap: 12px;">
+                    <p style="margin: 0; padding-left: 24px; position: relative;">
+                        <span style="position: absolute; left: 0;">✓</span>
+                        <strong>Sem pressa:</strong> Não há limite de tempo, aprenda no seu ritmo
+                    </p>
+                    <p style="margin: 0; padding-left: 24px; position: relative;">
+                        <span style="position: absolute; left: 0;">✓</span>
+                        <strong>Tente quantas vezes quiser:</strong> Errar faz parte do aprendizado
+                    </p>
+                    <p style="margin: 0; padding-left: 24px; position: relative;">
+                        <span style="position: absolute; left: 0;">✓</span>
+                        <strong>Comece pelo Nível 1:</strong> A progressão é importante
+                    </p>
+                    <p style="margin: 0; padding-left: 24px; position: relative;">
+                        <span style="position: absolute; left: 0;">✓</span>
+                        <strong>Divirta-se:</strong> Aprender brincando é mais gostoso!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Access Protection
+        if (!verifySession()) {
+            window.location.href = 'index.html';
+        } else {
+            document.body.style.display = 'block';
+
+            // Set user avatar
+            const sessionData = JSON.parse(localStorage.getItem('auth_session') || '{}');
+            const username = sessionData.username || 'Aluno';
+            const firstLetter = username.charAt(0).toUpperCase();
+            document.getElementById('userAvatar').innerText = firstLetter;
+        }
+    </script>
+</body>
+
+</html>

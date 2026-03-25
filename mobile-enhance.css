@@ -1,0 +1,400 @@
+/* === MOBILE-FIRST ENHANCEMENTS === */
+
+/* Garantir que tudo seja táctil e bonito no mobile */
+* {
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    -webkit-touch-callout: none;
+}
+
+/* Mobile Optimization */
+@media (max-width: 767px) {
+
+    /* Smooth scrolling */
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        font-size: 16px;
+        /* Previne zoom no iOS */
+        overflow-x: hidden;
+    }
+
+    /* Container - Melhor uso do espaço */
+    .container {
+        width: 100%;
+        padding: 0 20px;
+        margin: 0 auto;
+    }
+
+    /* Navbar - Compacta e bonita */
+    .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar-inner {
+        padding: 14px 20px;
+        gap: 12px;
+    }
+
+    .brand {
+        font-size: 1.15rem;
+        font-weight: 700;
+    }
+
+    .brand span {
+        font-size: 1.3rem;
+    }
+
+    .user-avatar {
+        width: 38px;
+        height: 38px;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+        border-radius: 50%;
+        min-width: 38px;
+        min-height: 38px;
+        aspect-ratio: 1 / 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Typography - Perfeito para mobile */
+    h1 {
+        font-size: 1.95rem !important;
+        line-height: 1.25;
+        margin-bottom: 12px;
+    }
+
+    h2 {
+        font-size: 1.5rem !important;
+        margin-bottom: 16px;
+    }
+
+    h3 {
+        font-size: 1.2rem !important;
+        margin-bottom: 12px;
+    }
+
+    p {
+        font-size: 1rem !important;
+        line-height: 1.6;
+    }
+
+    /* Welcome Section */
+    header.text-center {
+        padding: 24px 0 20px;
+    }
+
+    header.text-center p {
+        font-size: 1.05rem !important;
+        line-height: 1.5;
+    }
+
+    /* Grid - Sempre 1 coluna no mobile */
+    .grid,
+    .grid-2,
+    .grid-3,
+    .grid-cols-auto,
+    .modules-grid,
+    div.grid,
+    div.grid-2 {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Force container width */
+    .container,
+    div.container {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 20px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Cards - Bonitos e espaçosos */
+    .card,
+    div.card,
+    a.card {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 24px !important;
+        border-radius: 16px !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08) !important;
+        transition: all 0.3s ease;
+        box-sizing: border-box !important;
+        margin: 0 !important;
+    }
+
+    .card:active {
+        transform: scale(0.98);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12) !important;
+    }
+
+    .module-card,
+    .level-card {
+        padding: 24px !important;
+        border-radius: 16px !important;
+    }
+
+    /* Icons - Tamanho perfeito */
+    .icon-circle {
+        width: 64px !important;
+        height: 64px !important;
+        font-size: 2rem !important;
+        flex-shrink: 0;
+        margin-bottom: 16px;
+    }
+
+    /* Activity Cards - Stack vertical */
+    .activity-card {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 16px !important;
+        padding: 20px !important;
+        border-radius: 14px !important;
+    }
+
+    .activity-icon {
+        width: 52px !important;
+        height: 52px !important;
+        font-size: 1.6rem !important;
+        margin-bottom: 8px;
+    }
+
+    .activity-info {
+        width: 100%;
+    }
+
+    .activity-title {
+        font-size: 1.1rem !important;
+        margin-bottom: 6px;
+    }
+
+    .activity-desc {
+        font-size: 0.95rem !important;
+        white-space: normal !important;
+        line-height: 1.4;
+    }
+
+    .activity-action {
+        width: 100% !important;
+        padding: 14px 20px !important;
+        font-size: 1rem !important;
+        text-align: center;
+        border-radius: 10px !important;
+    }
+
+    /* Buttons - Touch-friendly */
+    .btn {
+        width: 100%;
+        padding: 16px 24px !important;
+        font-size: 1.05rem !important;
+        border-radius: 12px !important;
+        font-weight: 600;
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-outline,
+    .btn-success {
+        width: 100%;
+    }
+
+    /* Badges - Legíveis */
+    .badge {
+        padding: 6px 12px !important;
+        font-size: 0.8rem !important;
+        border-radius: 8px !important;
+    }
+
+    /* Progress Bar - Visível */
+    .progress-bar-container {
+        height: 12px !important;
+        border-radius: 8px !important;
+    }
+
+    .progress-text {
+        font-size: 0.9rem !important;
+        margin-top: 10px;
+    }
+
+    /* Level Header - Stack */
+    .level-header {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 16px !important;
+        margin-bottom: 24px;
+    }
+
+    .level-header h2 {
+        margin: 0 !important;
+    }
+
+    /* Locked Card - Claro */
+    .card.locked {
+        opacity: 0.7 !important;
+    }
+
+    .lock-badge {
+        width: 52px !important;
+        height: 52px !important;
+        font-size: 1.6rem !important;
+        top: 16px !important;
+        right: 16px !important;
+    }
+
+    /* Margins e Spacing */
+    .mb-4 {
+        margin-bottom: 28px !important;
+    }
+
+    section,
+    div[style*="margin-top"] {
+        margin-top: 32px !important;
+    }
+
+    /* Stats Cards */
+    .stats-card {
+        padding: 24px !important;
+        border-radius: 14px !important;
+        text-align: center;
+    }
+
+    .stat-number {
+        font-size: 2.8rem !important;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .stat-label {
+        font-size: 0.95rem !important;
+    }
+
+    /* Achievements Grid */
+    .achievement-card {
+        padding: 24px !important;
+        border-radius: 14px !important;
+        text-align: center;
+    }
+
+    .achievement-icon {
+        font-size: 3.5rem !important;
+        margin-bottom: 16px;
+    }
+
+    .achievement-title {
+        font-size: 1.15rem !important;
+        margin-bottom: 8px;
+    }
+
+    /* Input Fields - No zoom */
+    input.input-field,
+    input[type="email"],
+    input[type="password"],
+    input[type="text"] {
+        font-size: 16px !important;
+        padding: 14px 16px !important;
+        border-radius: 10px !important;
+    }
+
+    /* Prevent horizontal scroll */
+    body,
+    html {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    * {
+        max-width: 100%;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Touch feedback */
+    a,
+    button,
+    .card,
+    .btn {
+        -webkit-tap-highlight-color: rgba(0, 0, 0, 0.05);
+        transition: all 0.2s ease;
+    }
+
+    a:active,
+    button:active,
+    .card:active {
+        opacity: 0.8;
+    }
+
+    /* Text selection */
+    ::selection {
+        background: var(--primary-light);
+        color: var(--primary);
+    }
+}
+
+/* Small phones - Extra compact */
+@media (max-width: 375px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    h1 {
+        font-size: 1.75rem !important;
+    }
+
+    .card,
+    .module-card,
+    .level-card {
+        padding: 20px !important;
+    }
+
+    .icon-circle {
+        width: 56px !important;
+        height: 56px !important;
+        font-size: 1.75rem !important;
+    }
+
+    .btn {
+        padding: 14px 20px !important;
+        font-size: 1rem !important;
+    }
+}
+
+/* iOS specific fixes */
+@supports (-webkit-touch-callout: none) {
+    body {
+        /* Prevent bounce scroll */
+        position: fixed;
+        overflow: hidden;
+        width: 100%;
+    }
+
+    #root,
+    body>div {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        height: 100vh;
+    }
+}

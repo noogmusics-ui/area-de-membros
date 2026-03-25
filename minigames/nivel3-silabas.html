@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Monte a Sílaba - Mini-Game</title>
+    <link rel="stylesheet" href="../style-premium.css">
+    <link rel="stylesheet" href="common.css">
+    <script src="../auth-helpers.js"></script>
+</head>
+
+<body style="display: none;">
+    <div class="game-container">
+        <div class="game-header fade-in">
+            <a href="../minigames.html" class="game-back">← Voltar</a>
+            <span class="badge badge-level-3">Nível 3</span>
+            <div class="game-score"><span id="scoreDisplay">0/10</span></div>
+        </div>
+        <div class="game-area fade-in stagger-1" id="gameArea"></div>
+    </div>
+    <script src="game-helpers.js"></script>
+    <script>
+        if (!verifySession()) window.location.href = '../index.html';
+        else document.body.style.display = 'block';
+
+        let currentRound = 0, score = 0, totalRounds = 10;
+
+        // BANCO GIGANTE (30+ combinações!)
+        const vowels = ['A', 'E', 'I', 'O', 'U'];
+        const consonants = ['B', 'C', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'P', 'Q', 'R', 'S', 'T', 'V', 'W', 'X', 'Z'];
+
+        let selectedQuestions = [];
+
+        function generateQuestions() {
+            const questions = [];
+            consonants.forEach(c => {
+                vowels.forEach(v => {
+                    const syllable = c + v;
+                    // Gerar 3 opções erradas
+                    const wrongOptions = [];
+                    while (wrongOptions.length < 3) {
+                        const wrongC = consonants[Math.floor(Math.random() * consonants.length)];
+                        const wrongV = vowels[Math.floor(Math.random() * vowels.length)];
+                        const wrongSyl = wrongC + wrongV;
+                        if (wrongSyl !== syllable && !wrongOptions.includes(wrongSyl)) {
+                            wrongOptions.push(wrongSyl);
+                        }
+                    }
+                    questions.push({
+                        consonant: c,
+                        vowel: v,
+                        answer: syllable,
+                        options: [syllable, ...wrongOptions].sort(() => Math.random() - 0.5)
+                    });
+                });
+            });
+            return questions;
+        }
+
+        function init() {
+            document.getElementById('gameArea').innerHTML = `<div class="game-intro">
+                    <div class="intro-icon">🔤</div>
+                    <h2 class="intro-title">Monte a Sílaba</h2>
+                    <p class="intro-description">Junte a consoante com a vogal para formar a sílaba!</p>
+                    <button class="btn btn-primary" onclick="startGame()" style="padding: 16px 48px; font-size: 1.2rem;">Começar 🚀</button>
+                </div>`;
+        }
+
+        function startGame() {
+            currentRound = 0;
+            score = 0;
+            const all = generateQuestions();
+            selectedQuestions = all.sort(() => Math.random() - 0.5).slice(0, totalRounds);
+            nextRound();
+        }
+
+        function nextRound() {
+            if (currentRound >= totalRounds) { showResults(); return; }
+            const q = selectedQuestions[currentRound];
+            document.getElementById('scoreDisplay').textContent = `${currentRound + 1}/${totalRounds}`;
+            document.getElementById('gameArea').innerHTML = `<div class="game-question">Qual sílaba é formada?</div>
+                <div style="display: flex; align-items: center; gap: 20px; justify-content: center; margin-bottom: 20px;">
+                    <div style="font-size: 5rem; font-weight: 800; color: var(--level-3);">${q.consonant}</div>
+                    <div style="font-size: 3rem; color: var(--text-muted);">+</div>
+                    <div style="font-size: 5rem; font-weight: 800; color: var(--level-3);">${q.vowel}</div>
+                    <div style="font-size: 3rem; color: var(--text-muted);">=</div>
+                    <div style="font-size: 3rem; color: var(--text-muted);">?</div>
+                </div>
+                <div id="audioContainer"></div>
+                <div class="game-options">
+                    ${q.options.map(s => `<div class="game-option" onclick="check('${s}')" style="font-size: 2.5rem;">${s}</div>`).join('')}
+                </div>`;
+            const audioBtn = createAudioButton(q.answer);
+            document.getElementById('audioContainer').appendChild(audioBtn);
+            setTimeout(() => speak(q.answer), 500);
+            currentRound++;
+        }
+
+        function check(sel) {
+            const q = selectedQuestions[currentRound - 1];
+            const opts = document.querySelectorAll('.game-option');
+            opts.forEach(o => o.classList.add('disabled'));
+            const clicked = Array.from(opts).find(o => o.textContent.trim() === sel);
+            if (sel === q.answer) {
+                score++;
+                clicked.classList.add('correct');
+                celebrateSuccess(false);
+                setTimeout(nextRound, 1200);
+            } else {
+                clicked.classList.add('wrong');
+                speak('Ops!');
+                setTimeout(() => Array.from(opts).find(o => o.textContent.trim() === q.answer).classList.add('correct'), 300);
+                setTimeout(nextRound, 2000);
+            }
+        }
+
+        function showResults() {
+            const pct = (score / totalRounds) * 100;
+            let stars = '⭐'; if (pct >= 70) stars = '⭐⭐'; if (pct >= 90) stars = '⭐⭐⭐';
+            celebrateSuccess(true);
+            document.getElementById('gameArea').innerHTML = `<div class="game-results">
+                    <div class="results-icon">🎉</div>
+                    <h2 class="results-title">Parabéns!</h2>
+                    <p class="results-score">Você acertou ${score} de ${totalRounds}!</p>
+                    <div class="results-stars">${stars}</div>
+                    <div class="results-actions">
+                        <button class="btn btn-primary" onclick="startGame()">🔄 Jogar Novamente</button>
+                        <a href="../minigames.html" class="btn btn-secondary">← Voltar</a>
+                    </div>
+                </div>`;
+            try {
+                const p = JSON.parse(localStorage.getItem('minigames-progress') || '{}');
+                p['nivel3-silabas'] = { score, completed: true };
+                localStorage.setItem('minigames-progress', JSON.stringify(p));
+            } catch (e) { }
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

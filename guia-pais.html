@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>FONETIX | Guia dos Pais</title>
+    <link rel="icon" href="/favicon.png?v=2" type="image/png">
+    <link rel="apple-touch-icon" href="/favicon.png?v=2">
+    <link rel="stylesheet" href="style-premium.css">
+    <link rel="stylesheet" href="mobile-enhance.css">
+    <script src="auth-helpers.js"></script>
+</head>
+
+<body style="display: none;">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-inner">
+            <a href="dashboard.html" class="brand">← Voltar ao Dashboard</a>
+            <div class="user-avatar" id="userAvatar">A</div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container" style="margin-top: 40px; padding-bottom: 80px;">
+
+        <!-- Page Header -->
+        <header class="text-center mb-4 fade-in">
+            <h1 style="margin-bottom: 12px;">👨‍👩‍👧 Guia dos Pais</h1>
+            <p style="max-width: 700px; margin: 0 auto; font-size: 1.1rem; color: var(--text-muted);">
+                Como ensinar seu filho(a) usando o FONETIX
+            </p>
+        </header>
+
+        <!-- Video Player -->
+        <div class="fade-in stagger-1" style="margin-bottom: 40px;">
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+                    <div id="mainVideoThumb" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #000; cursor: pointer;" onclick="window.open('https://www.youtube.com/watch?v=bjaKWQdKQig', '_blank')">
+                        <img id="mainVideoImg" src="https://img.youtube.com/vi/bjaKWQdKQig/maxresdefault.jpg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.6; pointer-events: none;">
+                        <div style="position: absolute; z-index: 10; text-align: center; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                            <div style="font-size: 4rem; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));">▶️</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lessons List -->
+        <div class="fade-in stagger-2">
+            <h2 style="margin-bottom: 24px; font-size: 1.5rem;">📚 Aulas</h2>
+            <div style="display: grid; gap: 12px;">
+
+                <div class="activity-card lesson-card" onclick="changeVideo('bjaKWQdKQig', this)" data-active="true">
+                    <div class="activity-icon video" style="width: 48px; height: 48px; font-size: 1.5rem;">▶️</div>
+                    <div class="activity-info">
+                        <div class="activity-title">Aula 1 – Como ajudar seu filho a aprender a ler em casa</div>
+                    </div>
+                </div>
+
+                <div class="activity-card lesson-card" onclick="changeVideo('bjaKWQdKQig', this, 'https://i.imgur.com/7ZOIoaM.png')">
+                    <div class="activity-icon video" style="width: 48px; height: 48px; font-size: 1.5rem;">▶️</div>
+                    <div class="activity-info">
+                        <div class="activity-title">Aula 2 – Consciência fonológica explicada para pais</div>
+                        <p class="activity-desc">Entenda como trabalhar os sons antes das letras (Vídeo prático).</p>
+                    </div>
+                </div>
+                <div class="activity-card lesson-card" onclick="changeVideo('bjaKWQdKQig', this)">
+                    <div class="activity-icon video" style="width: 48px; height: 48px; font-size: 1.5rem;">▶️</div>
+                    <div class="activity-info">
+                        <div class="activity-title">Aula 3 – Como ensinar as letras e sons corretamente</div>
+                    </div>
+                </div>
+
+                <div class="activity-card lesson-card" onclick="changeVideo('bjaKWQdKQig', this)">
+                    <div class="activity-icon video" style="width: 48px; height: 48px; font-size: 1.5rem;">▶️</div>
+                    <div class="activity-info">
+                        <div class="activity-title">Aula 4 – Erros comuns dos pais na alfabetização</div>
+                    </div>
+                </div>
+
+                <div class="activity-card lesson-card" onclick="changeVideo('bjaKWQdKQig', this)">
+                    <div class="activity-icon video" style="width: 48px; height: 48px; font-size: 1.5rem;">▶️</div>
+                    <div class="activity-info">
+                        <div class="activity-title">Aula 5 – Rotina ideal de estudos para crianças pequenas</div>
+                    </div>
+                </div>
+
+                <div class="activity-card lesson-card" onclick="changeVideo('bjaKWQdKQig', this)">
+                    <div class="activity-icon video" style="width: 48px; height: 48px; font-size: 1.5rem;">▶️</div>
+                    <div class="activity-info">
+                        <div class="activity-title">Aula 6 – Como usar atividades impressas corretamente</div>
+                    </div>
+                </div>
+
+                <div class="activity-card lesson-card" onclick="changeVideo('bjaKWQdKQig', this)">
+                    <div class="activity-icon video" style="width: 48px; height: 48px; font-size: 1.5rem;">▶️</div>
+                    <div class="activity-info">
+                        <div class="activity-title">Aula 7 – Quanto tempo por dia a criança deve estudar</div>
+                    </div>
+                </div>
+
+                <div class="activity-card lesson-card" onclick="changeVideo('bjaKWQdKQig', this)">
+                    <div class="activity-icon video" style="width: 48px; height: 48px; font-size: 1.5rem;">▶️</div>
+                    <div class="activity-info">
+                        <div class="activity-title">Aula 8 – Alfabetização lúdica: aprender brincando</div>
+                    </div>
+                </div>
+
+                <div class="activity-card lesson-card" onclick="changeVideo('bjaKWQdKQig', this)">
+                    <div class="activity-icon video" style="width: 48px; height: 48px; font-size: 1.5rem;">▶️</div>
+                    <div class="activity-info">
+                        <div class="activity-title">Aula 9 – Como corrigir a criança sem desmotivar</div>
+                    </div>
+                </div>
+
+                <div class="activity-card lesson-card" onclick="changeVideo('bjaKWQdKQig', this)">
+                    <div class="activity-icon video" style="width: 48px; height: 48px; font-size: 1.5rem;">▶️</div>
+                    <div class="activity-info">
+                        <div class="activity-title">Aula 10 – Como acompanhar a evolução da leitura</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Downloads Section -->
+        <div class="fade-in stagger-3" style="margin-top: 56px;">
+            <h2 style="margin-bottom: 24px; font-size: 1.5rem;">📥 Arquivos para baixar – Packs de Impressão</h2>
+
+            <div style="display: grid; gap: 16px;">
+
+                <a href="#" class="card"
+                    style="text-decoration: none; padding: 20px; border: 2px solid var(--primary);">
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <div style="font-size: 2.5rem;">📄</div>
+                        <div style="flex: 1;">
+                            <h3 style="margin: 0; font-size: 1.1rem; color: var(--text-main);">Pack de Impressão –
+                                Atividades Iniciais</h3>
+                            <p style="margin: 4px 0 0; font-size: 0.9rem; color: var(--text-muted);">PDF com atividades
+                                para início da alfabetização</p>
+                        </div>
+                        <div class="btn btn-primary" style="flex-shrink: 0;">Baixar atividade</div>
+                    </div>
+                </a>
+
+                <a href="#" class="card"
+                    style="text-decoration: none; padding: 20px; border: 2px solid var(--level-2);">
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <div style="font-size: 2.5rem;">📄</div>
+                        <div style="flex: 1;">
+                            <h3 style="margin: 0; font-size: 1.1rem; color: var(--text-main);">Pack de Impressão – Sons
+                                e Letras</h3>
+                            <p style="margin: 4px 0 0; font-size: 0.9rem; color: var(--text-muted);">PDF focado em
+                                reconhecimento fonético</p>
+                        </div>
+                        <div class="btn btn-primary" style="flex-shrink: 0;">Baixar atividade</div>
+                    </div>
+                </a>
+
+                <a href="#" class="card"
+                    style="text-decoration: none; padding: 20px; border: 2px solid var(--level-3);">
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <div style="font-size: 2.5rem;">📄</div>
+                        <div style="flex: 1;">
+                            <h3 style="margin: 0; font-size: 1.1rem; color: var(--text-main);">Pack de Impressão –
+                                Leitura Guiada</h3>
+                            <p style="margin: 4px 0 0; font-size: 0.9rem; color: var(--text-muted);">PDF com exercícios
+                                de leitura progressiva</p>
+                        </div>
+                        <div class="btn btn-primary" style="flex-shrink: 0;">Baixar atividade</div>
+                    </div>
+                </a>
+
+                <a href="#" class="card"
+                    style="text-decoration: none; padding: 20px; border: 2px solid var(--warning);">
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <div style="font-size: 2.5rem;">✅</div>
+                        <div style="flex: 1;">
+                            <h3 style="margin: 0; font-size: 1.1rem; color: var(--text-main);">Checklist semanal de
+                                prática</h3>
+                            <p style="margin: 4px 0 0; font-size: 0.9rem; color: var(--text-muted);">Organize a rotina
+                                semanal de estudos</p>
+                        </div>
+                        <div class="btn btn-primary" style="flex-shrink: 0;">Baixar atividade</div>
+                    </div>
+                </a>
+
+                <a href="#" class="card"
+                    style="text-decoration: none; padding: 20px; border: 2px solid var(--success);">
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <div style="font-size: 2.5rem;">📖</div>
+                        <div style="flex: 1;">
+                            <h3 style="margin: 0; font-size: 1.1rem; color: var(--text-main);">Guia rápido para os pais
+                            </h3>
+                            <p style="margin: 4px 0 0; font-size: 0.9rem; color: var(--text-muted);">Resumo prático com
+                                dicas essenciais</p>
+                        </div>
+                        <div class="btn btn-primary" style="flex-shrink: 0;">Baixar atividade</div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Access Protection
+        if (!verifySession()) {
+            window.location.href = 'index.html';
+        } else {
+            document.body.style.display = 'block';
+
+            // Set user avatar
+            const sessionData = JSON.parse(localStorage.getItem('auth_session') || '{}');
+            const username = sessionData.username || 'admin';
+            const firstLetter = username.charAt(0).toUpperCase();
+            document.getElementById('userAvatar').innerText = firstLetter;
+        }
+
+        function changeVideo(videoId, element, customImage = null) {
+            // Update the main video player properties
+            const mainThumb = document.getElementById('mainVideoThumb');
+            const mainImg = document.getElementById('mainVideoImg');
+            
+            mainThumb.onclick = () => window.open(`https://www.youtube.com/watch?v=${videoId}`, '_blank');
+            if (customImage) {
+                mainImg.src = customImage;
+            } else {
+                mainImg.src = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+            }
+
+            // Update active state
+            const allLessons = document.querySelectorAll('.lesson-card');
+            allLessons.forEach(lesson => {
+                lesson.removeAttribute('data-active');
+                lesson.style.borderColor = 'var(--border)';
+            });
+
+            element.setAttribute('data-active', 'true');
+            element.style.borderColor = 'var(--primary)';
+            element.style.background = 'var(--primary-light)';
+
+            // Scroll to video
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+    <style>
+        .lesson-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lesson-card:hover {
+            transform: translateX(8px);
+            border-color: var(--primary) !important;
+        }
+
+        .lesson-card[data-active="true"] {
+            border-color: var(--primary) !important;
+            background: var(--primary-light) !important;
+        }
+
+        @media (max-width: 767px) {
+            .card a .btn {
+                padding: 10px 16px !important;
+                font-size: 0.9rem !important;
+            }
+
+            .card>div {
+                flex-wrap: wrap;
+            }
+
+            .card .btn {
+                width: 100%;
+                margin-top: 12px;
+            }
+        }
+    </style>
+
+</body>
+
+</html>
+.9rem !important;
+            }
+
+            .card>div {
+                flex-wrap: wrap;
+            }
+
+            .card .btn {
+                width: 100%;
+                margin-top: 12px;
+            }
+        }
+    </style>
+
+</body>
+
+</html>

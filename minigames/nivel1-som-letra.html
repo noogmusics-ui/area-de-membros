@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Clique na Letra - Mini-Game</title>
+    <link rel="stylesheet" href="../style-premium.css">
+    <link rel="stylesheet" href="common.css">
+    <script src="../auth-helpers.js"></script>
+</head>
+
+<body style="display: none;">
+    <div class="game-container">
+        <div class="game-header fade-in">
+            <a href="../minigames.html" class="game-back">← Voltar</a>
+            <span class="badge badge-level-1">Nível 1</span>
+            <div class="game-score"><span id="scoreDisplay">0/12</span></div>
+        </div>
+        <div class="game-area fade-in stagger-1" id="gameArea"></div>
+    </div>
+    <script src="game-helpers.js"></script>
+    <script>
+        if (!verifySession()) window.location.href = '../index.html';
+        else document.body.style.display = 'block';
+
+        let currentRound = 0, score = 0, totalRounds = 12;
+
+        // BANCO GIGANTE: Todas as letras + variações
+        const allLetters = [
+            'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
+            'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
+            'Á', 'É', 'Í', 'Ó', 'Ú', 'Â', 'Ê', 'Ô', 'À', 'Ã', 'Õ', 'Ç'
+        ];
+
+        let selectedLetters = [];
+
+        function init() {
+            const gameArea = document.getElementById('gameArea');
+            gameArea.innerHTML = `
+                <div class="game-intro">
+                    <div class="intro-icon">🔤</div>
+                    <h2 class="intro-title">Clique na Letra</h2>
+                    <p class="intro-description">Veja a letra e clique nela entre as opções!<br>São 12 rodadas. Vamos lá!</p>
+                    <button class="btn btn-primary" onclick="startGame()" style="padding: 16px 48px; font-size: 1.2rem;">Começar 🚀</button>
+                </div>
+            `;
+        }
+
+        function startGame() {
+            currentRound = 0;
+            score = 0;
+
+            // Selecionar 12 letras ALEATÓRIAS
+            selectedLetters = [...allLetters].sort(() => Math.random() - 0.5).slice(0, totalRounds);
+
+            nextRound();
+        }
+
+        function nextRound() {
+            if (currentRound >= totalRounds) {
+                showResults();
+                return;
+            }
+
+            currentRound++;
+            updateScore();
+
+            const currentLetter = selectedLetters[currentRound - 1];
+
+            // Gerar 3 opções erradas diferentes
+            let options = [currentLetter];
+            while (options.length < 4) {
+                const randomLetter = allLetters[Math.floor(Math.random() * allLetters.length)];
+                if (!options.includes(randomLetter)) {
+                    options.push(randomLetter);
+                }
+            }
+
+            // Embaralhar
+            options.sort(() => Math.random() - 0.5);
+
+            showQuestion(currentLetter, options);
+
+            // Falar a letra
+            setTimeout(() => speak(currentLetter), 400);
+        }
+
+        function showQuestion(letter, options) {
+            const gameArea = document.getElementById('gameArea');
+            gameArea.innerHTML = `
+                <div class="game-question">Clique na letra:</div>
+                <div style="font-size: 7rem; font-weight: 800; color: var(--primary); margin-bottom: 20px;">
+                    ${letter}
+                </div>
+                <div id="audioContainer"></div>
+                <div class="game-options">
+                    ${options.map(l => `<div class="game-option" onclick="checkAnswer('${l}', '${letter}')">${l}</div>`).join('')}
+                </div>
+            `;
+
+            // Botão de áudio
+            const audioBtn = createAudioButton(letter);
+            document.getElementById('audioContainer').appendChild(audioBtn);
+        }
+
+        function checkAnswer(selected, correct) {
+            const options = document.querySelectorAll('.game-option');
+            options.forEach(opt => opt.classList.add('disabled'));
+
+            const clickedOption = Array.from(options).find(opt => opt.textContent.trim() === selected);
+
+            if (selected === correct) {
+                score++;
+                clickedOption.classList.add('correct');
+                celebrateSuccess(false);
+                setTimeout(() => nextRound(), 1200);
+            } else {
+                clickedOption.classList.add('wrong');
+                speak('Ops!');
+                const correctOption = Array.from(options).find(opt => opt.textContent.trim() === correct);
+                setTimeout(() => correctOption.classList.add('correct'), 300);
+                setTimeout(() => nextRound(), 2000);
+            }
+        }
+
+        function updateScore() {
+            document.getElementById('scoreDisplay').textContent = `${currentRound}/${totalRounds}`;
+        }
+
+        function showResults() {
+            const percentage = (score / totalRounds) * 100;
+            let stars = '⭐';
+            if (percentage >= 70) stars = '⭐⭐';
+            if (percentage >= 90) stars = '⭐⭐⭐';
+
+            celebrateSuccess(true);
+
+            const gameArea = document.getElementById('gameArea');
+            gameArea.innerHTML = `
+                <div class="game-results">
+                    <div class="results-icon">🎉</div>
+                    <h2 class="results-title">Parabéns!</h2>
+                    <p class="results-score">Você acertou ${score} de ${totalRounds} letras!</p>
+                    <div class="results-stars">${stars}</div>
+                    <div class="results-actions">
+                        <button class="btn btn-primary" onclick="startGame()">🔄 Jogar Novamente</button>
+                        <a href="../minigames.html" class="btn btn-secondary">← Voltar aos Jogos</a>
+                    </div>
+                </div>
+            `;
+
+            try {
+                const progress = JSON.parse(localStorage.getItem('minigames-progress') || '{}');
+                progress['nivel1-som-letra'] = { score, completed: true, date: new Date().toISOString() };
+                localStorage.setItem('minigames-progress', JSON.stringify(progress));
+            } catch (e) { }
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

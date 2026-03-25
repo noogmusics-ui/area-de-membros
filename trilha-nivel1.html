@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>FONETIX | Nível 1</title>
+    <link rel="icon" href="/favicon.png?v=2" type="image/png">
+    <link rel="apple-touch-icon" href="/favicon.png?v=2">
+    <link rel="stylesheet" href="style-premium.css">
+    <script src="auth-helpers.js"></script>
+</head>
+
+<body style="display: none;">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-inner">
+            <a href="trilha-visual.html" class="brand">← Voltar à Trilha</a>
+            <div class="user-avatar" id="userAvatar">A</div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container" style="margin-top: 40px; padding-bottom: 80px;">
+
+        <!-- Level Header -->
+        <div class="level-header fade-in">
+            <div class="level-info">
+                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 12px;">
+                    <div class="icon-circle"
+                        style="background: var(--level-1); color: white; width: 64px; height: 64px; font-size: 1.8rem; margin: 0;">
+                        ✏️
+                    </div>
+                    <div>
+                        <span class="badge badge-level-1" style="margin-bottom: 8px;">Nível 1</span>
+                        <h1 style="margin: 0;">Preparação Motora</h1>
+                    </div>
+                </div>
+                <p style="color: var(--text-muted); margin: 0;">
+                    Desenvolva coordenação motora com linhas, curvas e formas básicas essenciais para a alfabetização.
+                </p>
+            </div>
+            <div class="level-progress">
+                <p class="progress-text" style="margin-bottom: 8px;">Progresso do Nível</p>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 0%; background: var(--level-1);"></div>
+                </div>
+                <p class="progress-text">0/6 atividades concluídas</p>
+            </div>
+        </div>
+
+        <!-- Activities List -->
+        <div style="display: grid; gap: 16px;" class="fade-in stagger-1">
+
+            <!-- PDF Activity -->
+            <a href="#" class="activity-card">
+                <div class="activity-icon pdf">📄</div>
+                <div class="activity-info">
+                    <div class="activity-title">Caderno de Linhas Retas</div>
+                    <div class="activity-desc">Exercícios de traçado horizontal e vertical</div>
+                </div>
+                <span class="activity-action">Baixar atividade</span>
+            </a>
+
+            <!-- PDF Activity -->
+            <a href="#" class="activity-card">
+                <div class="activity-icon pdf">📄</div>
+                <div class="activity-info">
+                    <div class="activity-title">Curvas e Ondas</div>
+                    <div class="activity-desc">Atividades para soltar o pulso e suavizar traços</div>
+                </div>
+                <span class="activity-action">Baixar atividade</span>
+            </a>
+
+            <!-- PDF Activity -->
+            <a href="#" class="activity-card">
+                <div class="activity-icon pdf">📄</div>
+                <div class="activity-info">
+                    <div class="activity-title">Formas Geométricas Básicas</div>
+                    <div class="activity-desc">Círculos, quadrados e triângulos para contornar</div>
+                </div>
+                <span class="activity-action">Baixar atividade</span>
+            </a>
+
+            <!-- Video Activity -->
+            <a href="#" class="activity-card">
+                <div class="activity-icon video">🎥</div>
+                <div class="activity-info">
+                    <div class="activity-title">Como segurar o lápis corretamente</div>
+                    <div class="activity-desc">Vídeo tutorial de 2 minutos com demonstração</div>
+                </div>
+                <span class="activity-action">Assistir</span>
+            </a>
+
+            <!-- PDF Activity -->
+            <a href="#" class="activity-card">
+                <div class="activity-icon pdf">📄</div>
+                <div class="activity-info">
+                    <div class="activity-title">Pontilhados e Tracejados</div>
+                    <div class="activity-desc">Exercícios de seguir pontilhados para firmar a mão</div>
+                </div>
+                <span class="activity-action">Baixar atividade</span>
+            </a>
+
+            <!-- Interactive Activity -->
+            <a href="#" class="activity-card">
+                <div class="activity-icon activity">✏️</div>
+                <div class="activity-info">
+                    <div class="activity-title">Labirinto das Letras</div>
+                    <div class="activity-desc">Atividade lúdica de traçado livre com obstáculos</div>
+                </div>
+                <span class="activity-action">Baixar atividade</span>
+            </a>
+
+        </div>
+
+        <!-- Navigation -->
+        <div class="fade-in stagger-2"
+            style="margin-top: 48px; display: flex; justify-content: space-between; gap: 16px;">
+            <a href="trilha-visual.html" class="btn btn-outline">← Voltar à Trilha</a>
+            <a href="trilha-nivel2.html" class="btn btn-primary">Próximo Nível: Sons Iniciais →</a>
+        </div>
+
+    </div>
+
+    <script>
+        // Access Protection
+        if (!verifySession()) {
+            window.location.href = 'index.html';
+        } else {
+            document.body.style.display = 'block';
+
+            // Set user avatar
+            const sessionData = JSON.parse(localStorage.getItem('auth_session') || '{}');
+            const username = sessionData.username || 'Aluno';
+            const firstLetter = username.charAt(0).toUpperCase();
+            document.getElementById('userAvatar').innerText = firstLetter;
+        }
+    </script>
+</body>
+
+</html>

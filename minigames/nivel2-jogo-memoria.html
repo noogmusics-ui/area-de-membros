@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Jogo da Memória - FONETIX</title>
+    <script src="../auth-helpers.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .stat {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .card:hover:not(.matched) {
+            transform: scale(1.05);
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card.matched {
+            opacity: 0.6;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .card.no-click {
+            pointer-events: none;
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .card-back {
+            background: white;
+            color: #333;
+            transform: rotateY(180deg);
+            border: 3px solid #667eea;
+        }
+
+        .start-screen,
+        .end-screen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .start-screen h2,
+        .end-screen h2 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .start-screen p,
+        .end-screen p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .emoji {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .stars {
+            font-size: 3rem;
+            margin: 20px 0;
+        }
+
+        .preview-message {
+            text-align: center;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .game-board {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .card-face {
+                font-size: 1.8rem;
+            }
+
+            button {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+
+            .stat {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes matched {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .matched {
+            animation: matched 0.5s ease-in-out;
+        }
+    </style>
+</head>
+
+<body style="display:none;">
+    <div class="container">
+        <div id="startScreen" class="start-screen">
+            <div class="emoji">🎮</div>
+            <h2>Jogo da Memória Fonético</h2>
+            <p>Encontre os pares de letras e seus sons!</p>
+            <button onclick="startGame()">Começar 🚀</button>
+        </div>
+
+        <div id="gameScreen" class="hidden">
+            <h1>🧠 Memória Fonética</h1>
+            <p class="subtitle">Encontre os pares!</p>
+
+            <div id="previewMessage" class="preview-message hidden">
+                Memorize as cartas...
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    Pares: <span id="pairsFound">0</span>/6
+                </div>
+                <div class="stat">
+                    Tentativas: <span id="attempts">0</span>
+                </div>
+            </div>
+
+            <div id="gameBoard" class="game-board"></div>
+        </div>
+
+        <div id="endScreen" class="end-screen hidden">
+            <div class="emoji">🎉</div>
+            <h2>Parabéns!</h2>
+            <p>Você encontrou todos os pares!</p>
+            <div class="stars">⭐⭐⭐</div>
+            <p>Total de tentativas: <span id="finalAttempts">0</span></p>
+            <button onclick="resetGame()">Jogar Novamente 🔁</button>
+        </div>
+    </div>
+
+    <script>
+        // Access Protection
+        if (!verifySession()) {
+            window.location.href = '../index.html';
+        } else {
+            document.body.style.display = 'block';
+        }
+
+        // Configuração do jogo
+        const pairs = [
+            { letter: 'A', sound: 'á' },
+            { letter: 'E', sound: 'ê' },
+            { letter: 'I', sound: 'í' },
+            { letter: 'O', sound: 'ó' },
+            { letter: 'U', sound: 'ú' },
+            { letter: 'B', sound: 'bê' },
+            { letter: 'C', sound: 'cê' },
+            { letter: 'D', sound: 'dê' },
+            { letter: 'F', sound: 'éfe' },
+            { letter: 'G', sound: 'guê' },
+            { letter: 'J', sound: 'jota' },
+            { letter: 'L', sound: 'éle' },
+            { letter: 'M', sound: 'ême' },
+            { letter: 'N', sound: 'êne' },
+            { letter: 'P', sound: 'pê' },
+            { letter: 'R', sound: 'érre' },
+            { letter: 'S', sound: 'ésse' },
+            { letter: 'T', sound: 'tê' }
+        ];
+
+        let cards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let attempts = 0;
+        let canFlip = false;
+        let isPreview = false;
+
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'pt-BR';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function shuffle(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function startGame() {
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.remove('hidden');
+
+            // Selecionar 6 pares aleatórios
+            const selectedPairs = shuffle(pairs).slice(0, 6);
+
+            // Criar array de cartas
+            cards = [];
+            selectedPairs.forEach((pair, index) => {
+                cards.push({
+                    id: index * 2,
+                    content: pair.letter,
+                    pairId: index * 2 + 1,
+                    type: 'letter'
+                });
+                cards.push({
+                    id: index * 2 + 1,
+                    content: pair.sound,
+                    pairId: index * 2,
+                    type: 'sound'
+                });
+            });
+
+            // Embaralhar cartas
+            cards = shuffle(cards);
+
+            // Renderizar tabuleiro e iniciar preview
+            renderBoard();
+            startPreview();
+        }
+
+        function renderBoard() {
+            const board = document.getElementById('gameBoard');
+            board.innerHTML = '';
+
+            cards.forEach(card => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'card';
+                cardElement.dataset.id = card.id;
+
+                cardElement.innerHTML = `
+                    <div class="card-face card-front">?</div>
+                    <div class="card-face card-back">${card.content}</div>
+                `;
+
+                cardElement.addEventListener('click', () => flipCard(card.id));
+                board.appendChild(cardElement);
+            });
+        }
+
+        function startPreview() {
+            isPreview = true;
+            canFlip = false;
+
+            // Mostrar mensagem de preview
+            document.getElementById('previewMessage').classList.remove('hidden');
+
+            // Virar todas as cartas para cima
+            const allCards = document.querySelectorAll('.card');
+            allCards.forEach(card => {
+                card.classList.add('flipped');
+                card.classList.add('no-click');
+            });
+
+            // Após 1.5 segundos, desvirar todas e liberar jogo
+            setTimeout(() => {
+                allCards.forEach(card => {
+                    card.classList.remove('flipped');
+                    card.classList.remove('no-click');
+                });
+
+                document.getElementById('previewMessage').classList.add('hidden');
+                isPreview = false;
+                canFlip = true;
+            }, 1500);
+        }
+
+        function flipCard(cardId) {
+            if (!canFlip) return;
+            if (isPreview) return;
+
+            const cardElement = document.querySelector(`[data-id="${cardId}"]`);
+            if (!cardElement) return;
+            if (cardElement.classList.contains('flipped')) return;
+            if (cardElement.classList.contains('matched')) return;
+
+            // Virar carta
+            cardElement.classList.add('flipped');
+
+            const card = cards.find(c => c.id === cardId);
+            flippedCards.push({ id: cardId, element: cardElement, card: card });
+
+            // Falar o conteúdo
+            speak(card.content);
+
+            // Verificar se duas cartas foram viradas
+            if (flippedCards.length === 2) {
+                canFlip = false;
+                attempts++;
+                document.getElementById('attempts').textContent = attempts;
+
+                setTimeout(checkMatch, 1000);
+            }
+        }
+
+        function checkMatch() {
+            const [first, second] = flippedCards;
+
+            // Verificar se formam um par
+            if (first.card.pairId === second.card.id) {
+                // PAR CORRETO!
+                first.element.classList.add('matched');
+                second.element.classList.add('matched');
+
+                matchedPairs++;
+                document.getElementById('pairsFound').textContent = matchedPairs;
+
+                speak('Muito bem!');
+
+                // Verificar se terminou o jogo
+                if (matchedPairs === 6) {
+                    setTimeout(endGame, 1500);
+                }
+            } else {
+                // NÃO É PAR - desvirar
+                first.element.classList.remove('flipped');
+                second.element.classList.remove('flipped');
+            }
+
+            // Resetar para próxima jogada
+            flippedCards = [];
+            canFlip = true;
+        }
+
+        function endGame() {
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('endScreen').classList.remove('hidden');
+            document.getElementById('finalAttempts').textContent = attempts;
+
+            speak('Parabéns! Você completou o jogo!');
+        }
+
+        function resetGame() {
+            // Resetar variáveis
+            cards = [];
+            flippedCards = [];
+            matchedPairs = 0;
+            attempts = 0;
+            canFlip = false;
+            isPreview = false;
+
+            // Atualizar interface
+            document.getElementById('pairsFound').textContent = '0';
+            document.getElementById('attempts').textContent = '0';
+
+            // Voltar para tela de início
+            document.getElementById('endScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+        }
+    </script>
+</body>
+
+</html>

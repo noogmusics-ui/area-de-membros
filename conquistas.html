@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>FONETIX | Conquistas</title>
+    <link rel="icon" href="/favicon.png?v=2" type="image/png">
+    <link rel="apple-touch-icon" href="/favicon.png?v=2">
+    <link rel="stylesheet" href="style-premium.css">
+    <link rel="stylesheet" href="mobile-enhance.css">
+    <script src="auth-helpers.js"></script>
+    <style>
+        .achievement-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 3px solid transparent;
+        }
+
+        .achievement-card.unlocked {
+            border-color: var(--success);
+        }
+
+        .achievement-card.locked {
+            opacity: 0.6;
+            filter: grayscale(1);
+        }
+
+        .achievement-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .achievement-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .achievement-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+
+        .achievement-date {
+            font-size: 0.85rem;
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, #6C5CE715, #A29BFE15);
+            border: 2px solid var(--primary);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+    </style>
+</head>
+
+<body style="display: none;">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-inner">
+            <a href="dashboard.html" class="brand">← Voltar ao Dashboard</a>
+            <div class="user-avatar" id="userAvatar">A</div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container" style="margin-top: 40px; padding-bottom: 80px;">
+
+        <!-- Page Header -->
+        <header class="text-center mb-4 fade-in">
+            <h1 style="margin-bottom: 12px;">🏆 Suas Conquistas</h1>
+            <p style="max-width: 700px; margin: 0 auto; font-size: 1.1rem; color: var(--text-muted);">
+                Veja tudo que você já conquistou na sua jornada de alfabetização!
+            </p>
+        </header>
+
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-auto fade-in stagger-1" style="margin-bottom: 48px;">
+            <div class="stats-card">
+                <span class="stat-number" id="totalAchievements">0</span>
+                <span class="stat-label">Conquistas Desbloqueadas</span>
+            </div>
+            <div class="stats-card">
+                <span class="stat-number" id="gamesCompleted">0</span>
+                <span class="stat-label">Jogos Completados</span>
+            </div>
+            <div class="stats-card">
+                <span class="stat-number" id="totalStars">0</span>
+                <span class="stat-label">⭐ Estrelas Ganhas</span>
+            </div>
+        </div>
+
+        <!-- Achievements Grid -->
+        <h2 style="margin-bottom: 24px;">🎖️ Medalhas e Conquistas</h2>
+        <div class="grid grid-2" id="achievementsGrid">
+            <!-- Will be populated by JavaScript -->
+        </div>
+
+    </div>
+
+    <script src="minigames/game-helpers.js"></script>
+    <script>
+        if (!verifySession()) {
+            window.location.href = 'index.html';
+        } else {
+            document.body.style.display = 'block';
+
+            // Set user avatar
+            const sessionData = JSON.parse(localStorage.getItem('auth_session') || '{}');
+            const username = sessionData.username || 'admin';
+            const firstLetter = username.charAt(0).toUpperCase();
+            document.getElementById('userAvatar').innerText = firstLetter;
+        }
+
+        // Define all achievements
+        const allAchievements = [
+            {
+                id: 'first-game',
+                icon: '🎮',
+                title: 'Primeiro Jogo',
+                desc: 'Complete seu primeiro mini-game',
+                check: () => {
+                    const progress = JSON.parse(localStorage.getItem('minigames-progress') || '{}');
+                    return Object.keys(progress).length > 0;
+                }
+            },
+            {
+                id: 'nivel1-master',
+                icon: '🎯',
+                title: 'Mestre do Nível 1',
+                desc: 'Complete todos os jogos do Nível 1',
+                check: () => {
+                    const progress = JSON.parse(localStorage.getItem('minigames-progress') || '{}');
+                    return progress['nivel1-som-letra'] && progress['nivel1-som-imagem'] && progress['nivel1-sequencia'];
+                }
+            },
+            {
+                id: 'nivel2-master',
+                icon: '🔠',
+                title: 'Mestre do Nível 2',
+                desc: 'Complete todos os jogos do Nível 2',
+                check: () => {
+                    const progress = JSON.parse(localStorage.getItem('minigames-progress') || '{}');
+                    return progress['nivel2-associar-som'] && progress['nivel2-jogo-memoria'] && progress['nivel2-completar'];
+                }
+            },
+            {
+                id: 'nivel3-master',
+                icon: '🧩',
+                title: 'Mestre do Nível 3',
+                desc: 'Complete todos os jogos do Nível 3',
+                check: () => {
+                    const progress = JSON.parse(localStorage.getItem('minigames-progress') || '{}');
+                    return progress['nivel3-silabas'] && progress['nivel3-formar-palavra'] && progress['nivel3-rimas'];
+                }
+            },
+            {
+                id: 'memory-expert',
+                icon: '🧠',
+                title: 'Expert em Memória',
+                desc: 'Complete o jogo de Memória Fonética',
+                check: () => {
+                    const progress = JSON.parse(localStorage.getItem('minigames-progress') || '{}');
+                    return progress['nivel2-jogo-memoria']?.completed;
+                }
+            },
+            {
+                id: 'rhyme-master',
+                icon: '🎵',
+                title: 'Mestre das Rimas',
+                desc: 'Complete o jogo de Rimas',
+                check: () => {
+                    const progress = JSON.parse(localStorage.getItem('minigames-progress') || '{}');
+                    return progress['nivel3-rimas']?.completed;
+                }
+            },
+            {
+                id: '3-stars',
+                icon: '⭐',
+                title: 'Três Estrelas',
+                desc: 'Ganhe 3 estrelas em qualquer jogo',
+                check: () => {
+                    const progress = JSON.parse(localStorage.getItem('minigames-progress') || '{}');
+                    return Object.values(progress).some(p => p.score >= 9); // 90%+ = 3 estrelas
+                }
+            },
+            {
+                id: 'persistent',
+                icon: '💪',
+                title: 'Persistente',
+                desc: 'Jogue pelo menos 5 mini-games',
+                check: () => {
+                    const progress = JSON.parse(localStorage.getItem('minigames-progress') || '{}');
+                    return Object.keys(progress).length >= 5;
+                }
+            },
+            {
+                id: 'complete-all',
+                icon: '👑',
+                title: 'Campeão da Alfabetização',
+                desc: 'Complete TODOS os 9 mini-games!',
+                check: () => {
+                    const progress = JSON.parse(localStorage.getItem('minigames-progress') || '{}');
+                    return Object.keys(progress).length >= 9;
+                }
+            }
+        ];
+
+        // Check and display achievements
+        function loadAchievements() {
+            const grid = document.getElementById('achievementsGrid');
+            let unlockedCount = 0;
+
+            allAchievements.forEach((achievement, index) => {
+                const unlocked = achievement.check();
+                if (unlocked) unlockedCount++;
+
+                const card = document.createElement('div');
+                card.className = `achievement-card ${unlocked ? 'unlocked' : 'locked'} fade-in`;
+                card.style.animationDelay = `${index * 0.1}s`;
+
+                let dateHTML = '';
+                if (unlocked) {
+                    const achievementData = JSON.parse(localStorage.getItem('achievements') || '{}');
+                    const date = achievementData[achievement.id] || new Date().toLocaleDateString('pt-BR');
+                    dateHTML = `<div class="achievement-date">✓ Conquistado em ${date}</div>`;
+                }
+
+                card.innerHTML = `
+                    <span class="achievement-icon">${achievement.icon}</span>
+                    <div class="achievement-title">${achievement.title}</div>
+                    <div class="achievement-desc">${achievement.desc}</div>
+                    ${unlocked ? dateHTML : '<div style="color: var(--text-muted); font-size: 0.85rem;">🔒 Bloqueado</div>'}
+                `;
+
+                grid.appendChild(card);
+
+                // Save achievement if unlocked and not saved yet
+                if (unlocked) {
+                    const achievementData = JSON.parse(localStorage.getItem('achievements') || '{}');
+                    if (!achievementData[achievement.id]) {
+                        achievementData[achievement.id] = new Date().toLocaleDateString('pt-BR');
+                        localStorage.setItem('achievements', JSON.stringify(achievementData));
+                    }
+                }
+            });
+
+            // Update stats
+            document.getElementById('totalAchievements').textContent = unlockedCount;
+
+            const progress = JSON.parse(localStorage.getItem('minigames-progress') || '{}');
+            document.getElementById('gamesCompleted').textContent = Object.keys(progress).length;
+
+            // Calculate total stars (approximation based on scores)
+            let totalStars = 0;
+            Object.values(progress).forEach(p => {
+                if (p.score) {
+                    const pct = (p.score / 10) * 100; // Assuming 10 rounds
+                    if (pct >= 90) totalStars += 3;
+                    else if (pct >= 70) totalStars += 2;
+                    else totalStars += 1;
+                }
+            });
+            document.getElementById('totalStars').textContent = totalStars;
+
+            // Celebrate if got new achievement
+            if (unlockedCount > 0) {
+                const lastCount = localStorage.getItem('lastAchievementCount') || '0';
+                if (parseInt(lastCount) < unlockedCount) {
+                    setTimeout(() => celebrateSuccess(true), 500);
+                    localStorage.setItem('lastAchievementCount', unlockedCount.toString());
+                }
+            }
+        }
+
+        loadAchievements();
+    </script>
+</body>
+
+</html>

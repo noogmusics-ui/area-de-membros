@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Encontre a Rima - Mini-Game</title>
+    <link rel="stylesheet" href="../style-premium.css">
+    <link rel="stylesheet" href="common.css">
+    <script src="../auth-helpers.js"></script>
+</head>
+
+<body style="display: none;">
+    <div class="game-container">
+        <div class="game-header fade-in">
+            <a href="../minigames.html" class="game-back">← Voltar</a>
+            <span class="badge badge-level-3">Nível 3</span>
+            <div class="game-score"><span id="scoreDisplay">0/10</span></div>
+        </div>
+        <div class="game-area fade-in stagger-1" id="gameArea"></div>
+    </div>
+    <script src="game-helpers.js"></script>
+    <script>
+        if (!verifySession()) window.location.href = '../index.html';
+        else document.body.style.display = 'block';
+
+        let currentRound = 0, score = 0, totalRounds = 10;
+
+        // BANCO GIGANTE DE RIMAS (50+ palavras!)
+        const allRhymes = [
+            { word: 'GATO', emoji: '🐱', rhyme: 'PATO', options: ['PATO', 'CASA', 'BOLA', 'SOL'] },
+            { word: 'BOLA', emoji: '⚽', rhyme: 'COLA', options: ['COLA', 'GATO', 'MÃO', 'PÃO'] },
+            { word: 'PÃO', emoji: '🍞', rhyme: 'MÃO', options: ['MÃO', 'PÉ', 'CÉU', 'LUZ'] },
+            { word: 'CASA', emoji: '🏠', rhyme: 'ASA', options: ['ASA', 'BOLO', 'RUA', 'DIA'] },
+            { word: 'FLOR', emoji: '🌸', rhyme: 'COR', options: ['COR', 'PAZ', 'LUZ', 'SOL'] },
+            { word: 'SOL', emoji: '🌞', rhyme: 'GOL', options: ['GOL', 'LUA', 'MAR', 'CÉU'] },
+            { word: 'CÉU', emoji: '☁️', rhyme: 'MEU', options: ['MEU', 'DIA', 'PAZ', 'LUZ'] },
+            { word: 'DIA', emoji: '🌅', rhyme: 'FRIA', options: ['FRIA', 'SOL', 'LUA', 'MAR'] },
+            { word: 'RATO', emoji: '🐭', rhyme: 'MATO', options: ['MATO', 'RODA', 'PENA', 'DEDO'] },
+            { word: 'DADO', emoji: '🎲', rhyme: 'LADO', options: ['LADO', 'MESA', 'VELA', 'PIPA'] },
+            { word: 'VELA', emoji: '🕯️', rhyme: 'TELA', options: ['TELA', 'BOLA', 'RODA', 'CAMA'] },
+            { word: 'PIPA', emoji: '🪁', rhyme: 'RIPA', options: ['RIPA', 'SOPA', 'FOCA', 'ROSA'] },
+            { word: 'FOCA', emoji: '🦭', rhyme: 'TOCA', options: ['TOCA', 'PERA', 'LUVA', 'SAPO'] },
+            { word: 'SAPO', emoji: '🐸', rhyme: 'PAPO', options: ['PAPO', 'RATO', 'DEDO', 'LOBO'] },
+            { word: 'LOBO', emoji: '🐺', rhyme: 'GLOBO', options: ['GLOBO', 'FADA', 'PENA', 'ROSA'] },
+            { word: 'ROSA', emoji: '🌹', rhyme: 'GOSA', options: ['GOSA', 'CABO', 'TEIA', 'POTE'] },
+            { word: 'POTE', emoji: '🏺', rhyme: 'BOTE', options: ['BOTE', 'FADA', 'TEIA', 'LUPA'] },
+            { word: 'LUPA', emoji: '🔍', rhyme: 'SOPA', options: ['SOPA', 'PERA', 'COCO', 'GELO'] },
+            { word: 'PERA', emoji: '🍐', rhyme: 'FERA', options: ['FERA', 'BOLO', 'GELO', 'MOLA'] },
+            { word: 'BOLO', emoji: '🎂', rhyme: 'POLO', options: ['POLO', 'FADA', 'TEIA', 'LUVA'] },
+            { word: 'FADA', emoji: '🧚', rhyme: 'NADA', options: ['NADA', 'RODA', 'PENA', 'DEDO'] },
+            { word: 'PENA', emoji: '🪶', rhyme: 'CENA', options: ['CENA', 'BOCA', 'CABO', 'LAGO'] },
+            { word: 'BOCA', emoji: '👄', rhyme: 'TOCA', options: ['TOCA', 'MOLA', 'REMO', 'PATO'] },
+            { word: 'MOLA', emoji: '🌀', rhyme: 'COLA', options: ['COLA', 'DADO', 'TEIA', 'SAPO'] },
+            { word: 'TEIA', emoji: '🕸️', rhyme: 'VEIA', options: ['VEIA', 'PIPA', 'BOLO', 'LAGO'] },
+            { word: 'LAGO', emoji: '🏞️', rhyme: 'PAGO', options: ['PAGO', 'FOCA', 'RODA', 'LOBO'] },
+            { word: 'RODA', emoji: '🎡', rhyme: 'MODA', options: ['MODA', 'ESTRELA', 'BOTA', 'CAPA'] },
+            { word: 'BOTA', emoji: '👢', rhyme: 'NOTA', options: ['NOTA', 'DEDO', 'PIPA', 'FADA'] },
+            { word: 'CAPA', emoji: '🦸', rhyme: 'MAPA', options: ['MAPA', 'LUVA', 'VELA', 'TEIA'] },
+            { word: 'LUVA', emoji: '🧤', rhyme: 'UVA', options: ['UVA', 'PERA', 'SOPA', 'GELO'] },
+            { word: 'GELO', emoji: '🧊', rhyme: 'VELO', options: ['VELO', 'MOLA', 'BOLO', 'POTE'] },
+            { word: 'COCO', emoji: '🥥', rhyme: 'FOCO', options: ['FOCO', 'TEIA', 'BOCA', 'PENA'] },
+            { word: 'REMO', emoji: '⛵', rhyme: 'GEMO', options: ['GEMO', 'LAGO', 'FADA', 'ROSA'] },
+            { word: 'DEDO', emoji: '👆', rhyme: 'MEDO', options: ['MEDO', 'CAPA', 'BOTA', 'RODA'] },
+            { word: 'LEÃO', emoji: '🦁', rhyme: 'AVIÃO', options: ['AVIÃO', 'GATO', 'BOLA', 'SAPO'] },
+            { word: 'PORTA', emoji: '🚪', rhyme: 'TORTA', options: ['TORTA', 'VELA', 'MOLA', 'FOCA'] },
+            { word: 'CAMA', emoji: '🛏️', rhyme: 'LAMA', options: ['LAMA', 'DADO', 'LOBO', 'POTE'] },
+            { word: 'MALA', emoji: '💼', rhyme: 'SALA', options: ['SALA', 'LUPA', 'PERA', 'TEIA'] },
+            { word: 'SINO', emoji: '🔔', rhyme: 'VINHO', options: ['VINHO', 'BOLO', 'FADA', 'LAGO'] },
+            { word: 'CÉREBRO', emoji: '🧠', rhyme: 'TENEBROSO', options: ['TENEBROSO', 'BOCA', 'REMO', 'ESTRELA'] }
+        ];
+
+        let selectedQuestions = [];
+
+        function init() {
+            document.getElementById('gameArea').innerHTML = `
+                <div class="game-intro">
+                    <div class="intro-icon">🎵</div>
+                    <h2 class="intro-title">Encontre a Rima</h2>
+                    <p class="intro-description">Escolha a palavra que rima com a palavra mostrada!</p>
+                    <button class="btn btn-primary" onclick="startGame()" style="padding: 16px 48px; font-size: 1.2rem;">Começar 🚀</button>
+                </div>
+            `;
+        }
+
+        function startGame() {
+            currentRound = 0;
+            score = 0;
+
+            // Selecionar 10 questões ALEATÓRIAS do banco gigante
+            const shuffled = [...allRhymes].sort(() => Math.random() - 0.5);
+            selectedQuestions = shuffled.slice(0, totalRounds);
+
+            nextRound();
+        }
+
+        function nextRound() {
+            if (currentRound >= totalRounds) { showResults(); return; }
+            const q = selectedQuestions[currentRound];
+            document.getElementById('scoreDisplay').textContent = `${currentRound + 1}/${totalRounds}`;
+
+            const gameArea = document.getElementById('gameArea');
+            gameArea.innerHTML = `
+                <div class="game-question">Qual palavra rima com:</div>
+                <div style="font-size: 5rem; margin-bottom: 20px;">${q.emoji}</div>
+                <div style="font-size: 3rem; font-weight: 800; color: var(--level-3); margin-bottom: 20px;">${q.word}</div>
+                <div id="audioContainer"></div>
+                <div class="game-options">
+                    ${q.options.map(w => `<div class="game-option" onclick="check('${w}')" style="font-size: 1.8rem;">${w}</div>`).join('')}
+                </div>
+            `;
+
+            // Adicionar botão de áudio
+            const audioBtn = createAudioButton(q.word);
+            document.getElementById('audioContainer').appendChild(audioBtn);
+
+            // Falar automaticamente na primeira vez
+            setTimeout(() => speak(q.word), 500);
+
+            currentRound++;
+        }
+
+        function check(sel) {
+            const q = selectedQuestions[currentRound - 1];
+            const opts = document.querySelectorAll('.game-option');
+            opts.forEach(o => o.classList.add('disabled'));
+            const clicked = Array.from(opts).find(o => o.textContent.trim() === sel);
+
+            if (sel === q.rhyme) {
+                score++;
+                clicked.classList.add('correct');
+
+                // COMEMORAÇÃO COM FOGOS!
+                celebrateSuccess(false);
+
+                setTimeout(nextRound, 1500);
+            } else {
+                clicked.classList.add('wrong');
+                speak('Ops, tente outra!');
+                setTimeout(() => {
+                    const correctOpt = Array.from(opts).find(o => o.textContent.trim() === q.rhyme);
+                    correctOpt.classList.add('correct');
+                    speak(q.rhyme);
+                }, 300);
+                setTimeout(nextRound, 2500);
+            }
+        }
+
+        function showResults() {
+            const pct = (score / totalRounds) * 100;
+            let stars = '⭐';
+            if (pct >= 70) stars = '⭐⭐';
+            if (pct >= 90) stars = '⭐⭐⭐';
+
+            // CELEBRAÇÃO FINAL ÉPICA!
+            celebrateSuccess(true);
+            setTimeout(() => celebrateSuccess(false), 500);
+            setTimeout(() => celebrateSuccess(false), 1000);
+
+            document.getElementById('gameArea').innerHTML = `
+                <div class="game-results">
+                    <div class="results-icon">🎉</div>
+                    <h2 class="results-title">Parabéns!</h2>
+                    <p class="results-score">Você acertou ${score} de ${totalRounds}!</p>
+                    <div class="results-stars">${stars}</div>
+                    <div class="results-actions">
+                        <button class="btn btn-primary" onclick="startGame()">🔄 Jogar Novamente</button>
+                        <a href="../minigames.html" class="btn btn-secondary">← Voltar</a>
+                    </div>
+                </div>
+            `;
+            try {
+                const p = JSON.parse(localStorage.getItem('minigames-progress') || '{}');
+                p['nivel3-rimas'] = { score, completed: true };
+                localStorage.setItem('minigames-progress', JSON.stringify(p));
+            } catch (e) { }
+        }
+
+        init();
+    </script>
+</body>
+
+</html>
